@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### ✨ Added
 
 ### 🔄 Changed
+- Dropped Python 3.12 support. Minimum supported versions now follow SPEC 0: Python 3.13, `numpy>=2.3.0` and `scipy>=1.16.0`.
 
 ### 🐛 Fixed
 

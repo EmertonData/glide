@@ -155,7 +155,7 @@ gh run watch "$RUN_ID" --exit-status
 Once the workflow passes, verify the package is installable from TestPyPI:
 
 ```bash
-uv venv /tmp/glide-testpypi-test --python 3.12
+uv venv /tmp/glide-testpypi-test --python 3.13
 /tmp/glide-testpypi-test/bin/uv pip install \
   --index-url https://test.pypi.org/simple/ --no-deps glide-py
 INSTALLED=$(/tmp/glide-testpypi-test/bin/python -c "import glide; print(glide.__version__)")
@@ -194,7 +194,7 @@ If it fails, report the failure URL (`${REPO_URL}/actions/runs/${RUN_ID}`) and s
 Once the publish workflow passes, verify the package is installable from PyPI:
 
 ```bash
-uv venv /tmp/glide-pypi-test --python 3.12
+uv venv /tmp/glide-pypi-test --python 3.13
 uv cache clean
 /tmp/glide-pypi-test/bin/uv pip install glide-py
 INSTALLED=$(/tmp/glide-pypi-test/bin/python -c "import glide; print(glide.__version__)")
