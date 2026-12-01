@@ -6,7 +6,7 @@ This section verifies key properties of the algorithms implemented in GLIDE, inc
 
 ## Scientific Validation
 
-The scientific validation notebooks verify statistical properties of GLIDE's algorithms on synthetic data through Monte Carlo experiments. The metrics and protocol vary by algorithm family; details on the used measures and experimental protocol for estimators are provided in the [Methodology](scientific_validation/estimators/methodology.md) page.
+The scientific validation notebooks verify statistical properties of GLIDE's algorithms on synthetic data through Monte Carlo experiments. The metrics and protocol vary by algorithm family; details on the used measures and experimental protocol for estimators are provided in the [Methodology](scientific_validation/estimators/methodology.md) page. The monitor notebook validates the monitoring logic shared by all prediction-powered monitors; the other monitors only differ in their per-batch computation, so they are covered by it together with the validation notebooks of the matching estimator families.
 
 ---
 

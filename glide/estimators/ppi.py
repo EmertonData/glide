@@ -105,6 +105,13 @@ class PPIMeanEstimator:
             - If labeled ``y_true`` values are constant.
             - If there are fewer than 2 labeled or fewer than 2 unlabeled samples.
             - If ``confidence_level`` is not in ``(0, 1)``.
+
+        Notes
+        -----
+        The rectifier uses the proxy of the labeled rows only and the proxy mean uses the proxy of
+        the unlabeled rows only; ``n_proxy`` nevertheless counts all rows because the proxy variance
+        used to tune λ is pooled over all of them. The tuned λ normalises the label-proxy covariance
+        by ``n_true - 1`` and is not clipped to ``[0, 1]``.
         """
         ppi_dataset = self._engine._preprocess(y_true, y_proxy)
         y_true_labeled, _, y_proxy_unlabeled = ppi_dataset

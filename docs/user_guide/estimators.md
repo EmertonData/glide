@@ -24,6 +24,12 @@ Moreover, $C_\alpha$ should be as small as possible.
 
 All prediction-powered estimators in GLIDE rely on two complementary sources of labels. Proxy labels $\tilde{Y}_i$ are available for $N$ samples at low cost but are biased ($E[\tilde{Y}] \neq \theta^*$). Human labels $Y_j$ are unbiased ($E[Y] = \theta^*$) but expensive, and only available for a small labeled set of $n \ll N$ samples. The key insight: even though human labels are scarce, they can be used to **correct** the bias in the cheap proxy labels.
 
+The proxy of a labeled sample only enters the bias rectifier, and the proxy of an unlabeled sample only enters the proxy mean, so that for a given weight $\lambda$ the estimator is
+
+$$\hat{\theta}_{\lambda} = \frac{1}{N} \sum_{i=1}^{N} \lambda\tilde{Y}_i^{\circ} + \frac{1}{n} \sum_{j=1}^{n} \left(Y_j - \lambda\tilde{Y}_j^{\bullet}\right),$$
+
+as in the `ppi_py` package. Only the variance used to tune $\lambda$ pools all $n+N$ proxy values. The tuned $\hat{\lambda}$ differs slightly from `ppi_py`: the covariance is normalised by $n-1$ instead of $n$, and $\hat{\lambda}$ is not clipped to $[0, 1]$. Both differences leave the asymptotic guarantees unchanged but change the finite-sample value.
+
 ---
 
 ## Prediction-Powered Inference (PPI++)
@@ -39,7 +45,7 @@ In PPI, each sample has two associated values:
 
 ### Mean estimation
 
-**PPI++** [[2](#ref-2)] is an extension of the original PPI [[1](#ref-1)] that introduces a weight $\lambda \in [0, 1]$ on the proxy labels. Denoting $\tilde{Y}^{\bullet}$ and $\tilde{Y}^{\circ}$ the labeled and unlabeled proxies respectively, the mean estimate is:
+**PPI++** [[2](#ref-2)] is an extension of the original PPI [[1](#ref-1)] that introduces a weight $\lambda$ on the proxy labels. Denoting $\tilde{Y}^{\bullet}$ and $\tilde{Y}^{\circ}$ the labeled and unlabeled proxies respectively, the mean estimate is:
 
 $$\hat{\theta}_{\lambda} = \frac{1}{n} \sum_{j=1}^{n} Y_j + \lambda \left[\frac{1}{N} \sum_{i=1}^{N} \tilde{Y}_i^{\circ} - \frac{1}{n} \sum_{j=1}^{n} \tilde{Y}_j^{\bullet}\right]$$
 

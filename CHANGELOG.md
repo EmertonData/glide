@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### ✨ Added
 
 ### 🔄 Changed
+- Documentation of the proxy convention of prediction-powered estimators and of the validation scope of the prediction-powered monitors.
 
 ### 🐛 Fixed
 
