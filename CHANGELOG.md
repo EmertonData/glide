@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### ✨ Added
 
 ### 🔄 Changed
+- Minimum supported versions now follow SPEC 0: Python 3.13, `numpy>=2.3.0` (now declared as a direct dependency, it was only installed through `scipy`) and `scipy>=1.16.0`. The installation page lists the same minimum versions as `pyproject.toml`.
 
 ### 🐛 Fixed
 
