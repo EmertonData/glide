@@ -109,8 +109,8 @@ class PPIMeanEstimator:
         Notes
         -----
         The rectifier uses the proxy of the labeled rows only and the proxy mean uses the proxy of
-        the unlabeled rows only; ``n_proxy`` nevertheless counts all rows because the proxy variance
-        used to tune λ is pooled over all of them. The tuned λ normalises the label-proxy covariance
+        the unlabeled rows only; ``n_proxy`` nevertheless counts all rows because, with ``power_tuning=True``,
+        the proxy variance used to tune λ is pooled over all of them. The tuned λ normalises the label-proxy covariance
         by ``n_true - 1`` and is not clipped to ``[0, 1]``.
         """
         ppi_dataset = self._engine._preprocess(y_true, y_proxy)
