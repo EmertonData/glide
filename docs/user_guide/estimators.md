@@ -39,7 +39,7 @@ In PPI, each sample has two associated values:
 
 ### Mean estimation
 
-**PPI++** [[2](#ref-2)] is an extension of the original PPI [[1](#ref-1)] that introduces a weight $\lambda \in [0, 1]$ on the proxy labels. Denoting $\tilde{Y}^{\bullet}$ and $\tilde{Y}^{\circ}$ the labeled and unlabeled proxies respectively, the mean estimate is:
+**PPI++** [[2](#ref-2)] is an extension of the original PPI [[1](#ref-1)] that introduces a weight $\lambda$ on the proxy labels. Denoting $\tilde{Y}^{\bullet}$ and $\tilde{Y}^{\circ}$ the labeled and unlabeled proxies respectively, the mean estimate is:
 
 $$\hat{\theta}_{\lambda} = \frac{1}{n} \sum_{j=1}^{n} Y_j + \lambda \left[\frac{1}{N} \sum_{i=1}^{N} \tilde{Y}_i^{\circ} - \frac{1}{n} \sum_{j=1}^{n} \tilde{Y}_j^{\bullet}\right]$$
 
@@ -88,7 +88,14 @@ When the proxy is informative (high covariance with human labels), $\hat{\lambda
 
 ### Comparison with `ppi_py`
 
-As in the `ppi_py` package, the proxy of a labeled sample enters only the bias rectifier and the proxy of an unlabeled sample only the proxy mean; the only quantity pooling all $n+N$ proxy values is the proxy variance in the denominator of $\hat{\lambda}$. The tuned $\hat{\lambda}$ differs from `ppi_py` in two ways: the covariance between human and proxy labels is normalised by $n-1$ instead of $n$, which vanishes as $n$ grows, and $\hat{\lambda}$ is not clipped to $[0, 1]$. Neither affects the validity of the confidence intervals, but clipping matters for efficiency when the optimal $\lambda$ lies outside $[0, 1]$: the unclipped $\hat{\lambda}$ then yields the narrower confidence interval.
+Like the `ppi_py` package, the mean estimate uses the labeled proxies only in the bias rectifier and the unlabeled proxies only in the proxy mean. The tuning of $\hat{\lambda}$ also uses the labeled proxies, through their covariance with the human labels, and pools all $n+N$ proxies only in the variance of the denominator.
+
+The tuned $\hat{\lambda}$ differs from the one in `ppi_py` in two ways:
+
+- The covariance between human and proxy labels is normalised by $n-1$ instead of $n$, a difference that vanishes as $n$ grows.
+- $\hat{\lambda}$ is not clipped to $[0, 1]$. When the optimal $\lambda$ lies outside this interval, leaving it unclipped gives a narrower confidence interval.
+
+Neither difference affects the validity of the confidence intervals.
 
 ---
 
