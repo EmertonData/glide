@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **GLIDE** (Generated Label Inference & Debiasing Engine) is a Python scientific library for rigorous evaluation of GenAI systems using hybrid human/proxy annotations. It implements prediction-powered statistical inference methods (PPI, ASI, Classical) that combine a small set of labeled data with a large set of proxy-labeled data to produce valid, debiased statistical estimates.
 
 - Package name on PyPI: `glide-py`
-- Python 3.12+, managed with `uv`
+- Python 3.13+, managed with `uv`
 
 ## Development Commands
 
@@ -206,6 +206,7 @@ Strings, comments and docstrings (including notebook code cells) must not contai
 - Update `CHANGELOG.md` for any user-facing changes (Keep a Changelog format, SemVer)
 - Always add elements to the "Added" or "Changed" sections of `CHANGELOG.md` at the top of the existing list
 - Keep the `CHANGELOG.md` user-friendly and concise
+- Keep the requirements list in `docs/getting-started/installation.md` identical to `requires-python` and the `dependencies` of `pyproject.toml`: same packages, same lower bounds. Whenever a bound changes (manually or through dependabot), update both in the same PR, together with the Python classifiers, `.python-version` and `.readthedocs.yaml` when the minimum Python changes. Every lower bound must be no older than the minimum given by the [SPEC 0](https://scientific-python.org/specs/spec-0000/) drop schedule for the quarter of the next release (the next release in a quarter drops the versions scheduled for that quarter; 2 years for core packages, 3 years for Python), and never below what the minimum supported `scipy` itself requires of that package (read its `requires_dist` on PyPI). After changing a bound, check that the unit tests pass in an environment pinned to the lowest versions.
 - Whenever a new public estimator, sampler, or monitor class is added, update the "Implemented Algorithms" table in `README.md` in the same PR, but only for classes implementing a published method, e.g. PPI (`estimators.PPIMeanEstimator`) or PPRM (`monitors.AsymptoticPPRM`) get an entry, a classical baseline (e.g. `estimators.ClassicalMeanEstimator`) does not. Add a row to the table and append any newly cited papers to the numbered References list, reusing existing reference numbers if applicable. A row's reference numbers should correspond to the papers cited in that class's own docstring.
 - Avoid using and escaping underscores in math mode in jupyter notebooks.
 - Avoid making excessive use of dashes like this — when writing documentation and notebooks. Prefer commas, colons and parentheses where possible.

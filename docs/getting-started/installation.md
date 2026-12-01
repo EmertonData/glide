@@ -10,5 +10,6 @@ pip install glide-py
 ```
 The package requires:
 
-- Python 3.12+
-- [scipy](https://scipy.org/) >= 1.17.1
+- Python 3.13+
+- [numpy](https://numpy.org/) >= 2.3.0
+- [scipy](https://scipy.org/) >= 1.16.0
