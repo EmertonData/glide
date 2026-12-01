@@ -921,7 +921,7 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "bump-my-version", specifier = ">=1.6.7" },
+    { name = "bump-my-version", specifier = ">=1.8.4" },
     { name = "papermill", specifier = ">=2.7.0" },
     { name = "prek", specifier = ">=0.5.4" },
     { name = "pytest", specifier = ">=9.1.1" },
