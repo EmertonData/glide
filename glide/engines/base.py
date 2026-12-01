@@ -1,13 +1,12 @@
+from collections.abc import Callable
 from typing import Protocol, TypeVar
-
-from numpy.typing import NDArray
 
 DatasetT = TypeVar("DatasetT")
 TuningParameterT = TypeVar("TuningParameterT")
 
 
 class MeanEstimationEngine(Protocol[DatasetT, TuningParameterT]):
-    def _preprocess(self, **fields: NDArray) -> DatasetT: ...
+    _preprocess: Callable[..., DatasetT]
 
     def _fit_tuning_parameter(self, dataset: DatasetT, *, power_tuning: bool) -> TuningParameterT: ...
 
