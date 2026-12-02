@@ -708,7 +708,7 @@ dev = [
     { name = "ty", specifier = ">=0.0.112" },
 ]
 doc = [
-    { name = "datasets", specifier = ">=5.1.0" },
+    { name = "datasets", specifier = ">=5.2.0" },
     { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "mkdocs", specifier = ">=1.6.1" },
     { name = "mkdocs-jupyter", specifier = ">=0.27.0" },
