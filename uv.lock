@@ -926,7 +926,7 @@ dev = [
     { name = "prek", specifier = ">=0.5.4" },
     { name = "pytest", specifier = ">=9.1.1" },
     { name = "pytest-coverage", specifier = ">=0.0" },
-    { name = "ruff", specifier = ">=0.17.3" },
+    { name = "ruff", specifier = ">=0.17.6" },
     { name = "ty", specifier = ">=0.0.112" },
 ]
 doc = [
