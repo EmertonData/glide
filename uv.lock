@@ -915,7 +915,7 @@ doc = [
 
 [package.metadata]
 requires-dist = [
-    { name = "numpy", specifier = ">=2.3.0" },
+    { name = "numpy", specifier = ">=2.5.5" },
     { name = "scipy", specifier = ">=1.16.0" },
 ]
 
