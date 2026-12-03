@@ -50,12 +50,12 @@ def test_sample_returns_valid_array(sampler, y_proxy, groups):
 
 
 def test_sample_invalid_n_samples_zero(sampler, y_proxy, groups):
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="'n_samples' must be strictly positive"):
         sampler.sample(y_proxy, groups, 0)
 
 
 def test_sample_invalid_n_samples_negative(sampler, y_proxy, groups):
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="'n_samples' must be strictly positive"):
         sampler.sample(y_proxy, groups, -1)
 
 
@@ -70,7 +70,7 @@ def test_sample_invalid_n_samples_boolean(sampler, y_proxy, groups):
 
 
 def test_sample_n_samples_exceeds_dataset_length(sampler, y_proxy, groups):
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="'n_samples' must not exceed the total sample count"):
         sampler.sample(y_proxy, groups, len(y_proxy) + 1)
 
 

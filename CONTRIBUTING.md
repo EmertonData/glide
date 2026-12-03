@@ -4,6 +4,7 @@ Thank you for considering a contribution to GLIDE! This guide covers everything 
 
 Depending on what you want to do, jump to the relevant section:
 
+- **Have a question or an idea you'd like to discuss?** → [GitHub Discussions](https://github.com/EmertonData/glide/discussions)
 - **Found a bug?** → [Bug fixes](#1-bug-fixes)
 - **Want to add a new estimator or feature?** → [New features](#2-new-features)
 - **Fixing docs or adding an example?** → [Documentation](#3-documentation)
