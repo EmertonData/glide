@@ -166,4 +166,5 @@ def test_sample_different_seeds_results_differ(fitted_sampler_high_MSE):
         n_samples=5, y_true_cost=10.0, y_proxy_cost=1.0, max_cost=15, random_seed=1
     )
 
-    assert (np.array_equal(pi1, pi2)) and (not np.array_equal(xi1, xi2))
+    np.testing.assert_array_equal(pi1, pi2)
+    assert not np.array_equal(xi1, xi2)
