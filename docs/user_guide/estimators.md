@@ -88,7 +88,7 @@ When the proxy is informative (high covariance with human labels), $\hat{\lambda
 
 ### Comparison with `ppi_py`
 
-Like the `ppi_py` package (version 0.2.3, `ppi_py.ppi.ppi_mean_pointestimate`), the mean estimate uses the labeled proxies only in the bias rectifier and the unlabeled proxies only in the proxy mean. The tuning of $\hat{\lambda}$ also uses the labeled proxies, through their covariance with the human labels, and pools all $n+N$ proxies only in the variance of the denominator.
+Like the `ppi_py` package (version 0.2.3, `ppi_py.ppi.ppi_mean_pointestimate`), the mean estimate uses the labeled proxies only in the bias rectifier and the unlabeled proxies only in the proxy mean. The tuning of $\hat{\lambda}$ also uses the labeled proxies, through their covariance with the human labels, and pools all $n+N$ proxies only in the variance as the denominator.
 
 The tuned $\hat{\lambda}$ differs from the one in `ppi_py` in two ways:
 
