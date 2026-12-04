@@ -64,8 +64,8 @@ class PPIMeanEstimator:
         ``mean(y_true) - λ·mean(y_proxy_labeled)`` corrects the bias of the proxy, yielding
         a consistent estimate even when the proxy is imperfect.
 
-        The weight λ interpolates between relying only on ``y_true`` (λ = 0) and the
-        standard PPI estimate that leverages both ``y_true`` ``y_proxy`` with equal weights (λ = 1).
+        The weight λ scales the contribution of the proxy: λ = 0 relies only on ``y_true``, and
+        λ = 1 is the standard PPI estimate that leverages both ``y_true`` and ``y_proxy`` with equal weights.
         When ``power_tuning=True`` (default), the optimal λ is computed via the PPI++
         closed-form formula to minimise the confidence interval width. When
         ``power_tuning=False``, λ = 1 and the estimator reduces to the classic PPI estimator.
