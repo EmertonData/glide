@@ -240,6 +240,10 @@ Remove debug cells, dead code, and stray blank lines before merging. This applie
 
 Information should appear exactly once. If two classes share logic (e.g., a validation raise), extract it rather than duplicating. If two doc sections say the same thing, remove one.
 
+### Authorship Metadata
+
+The software author lists (`authors` in `pyproject.toml` and the top-level `authors` in `CITATION.cff`) must always contain the same people in the same order; change them together in the same PR. The `preferred-citation` block of `CITATION.cff` cites a different work and keeps its own author list and venue. `maintainers` in `pyproject.toml` is a separate list. Before adding or removing a name, grep the repository for other author lists (documentation, `README.md`, newsletter sources) and align them.
+
 ### Commit Messages
 
 Use Conventional Commits prefixes:
