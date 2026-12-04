@@ -39,7 +39,7 @@ In PPI, each sample has two associated values:
 
 ### Mean estimation
 
-**PPI++** [[2](#ref-2)] is an extension of the original PPI [[1](#ref-1)] that introduces a weight $\lambda \in [0, 1]$ on the proxy labels. Denoting $\tilde{Y}^{\bullet}$ and $\tilde{Y}^{\circ}$ the labeled and unlabeled proxies respectively, the mean estimate is:
+**PPI++** [[2](#ref-2)] is an extension of the original PPI [[1](#ref-1)] that introduces a weight $\lambda$ on the proxy labels. Denoting $\tilde{Y}^{\bullet}$ and $\tilde{Y}^{\circ}$ the labeled and unlabeled proxies respectively, the mean estimate is:
 
 $$\hat{\theta}_{\lambda} = \frac{1}{n} \sum_{j=1}^{n} Y_j + \lambda \left[\frac{1}{N} \sum_{i=1}^{N} \tilde{Y}_i^{\circ} - \frac{1}{n} \sum_{j=1}^{n} \tilde{Y}_j^{\bullet}\right]$$
 
@@ -85,6 +85,17 @@ where:
 - $n$ and $N$ are the numbers of labeled and unlabeled samples respectively.
 
 When the proxy is informative (high covariance with human labels), $\hat{\lambda}$ is close to 1 and the CI is narrower than standard PPI; when the proxy is uninformative, $\hat{\lambda}$ shrinks toward 0, down-weighting it and falling back to the classical human-only mean estimate. It is standard to use optimal $\hat{\lambda}$. This ensures the resulting estimate always has smaller variance than the classical estimate.
+
+### Comparison with `ppi_py`
+
+Like the `ppi_py` [package](https://github.com/aangelopoulos/ppi_py) (version 0.2.3, `ppi_py.ppi.ppi_mean_pointestimate`), the mean estimate uses the labeled proxies only in the bias rectifier and the unlabeled proxies only in the proxy mean, and the tuning of $\hat{\lambda}$ pools all $n+N$ proxies for the variance in its denominator.
+
+The tuned $\hat{\lambda}$ differs from the one in `ppi_py` in two ways:
+
+- The covariance between human and proxy labels is normalised by $n-1$ instead of $n$, a difference that vanishes as $n$ grows.
+- $\hat{\lambda}$ is not clipped to $[0, 1]$, which gives a narrower confidence interval when the optimal $\lambda$ lies outside this interval.
+
+Neither difference affects the validity of the confidence intervals.
 
 ---
 

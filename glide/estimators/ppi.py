@@ -64,8 +64,8 @@ class PPIMeanEstimator:
         ``mean(y_true) - λ·mean(y_proxy_labeled)`` corrects the bias of the proxy, yielding
         a consistent estimate even when the proxy is imperfect.
 
-        The weight λ interpolates between relying only on ``y_true`` (λ = 0) and the
-        standard PPI estimate that leverages both ``y_true`` ``y_proxy`` with equal weights (λ = 1).
+        The weight λ scales the contribution of the proxy: λ = 0 relies only on ``y_true``, and
+        λ = 1 is the standard PPI estimate that leverages both ``y_true`` and ``y_proxy`` with equal weights.
         When ``power_tuning=True`` (default), the optimal λ is computed via the PPI++
         closed-form formula to minimise the confidence interval width. When
         ``power_tuning=False``, λ = 1 and the estimator reduces to the classic PPI estimator.
@@ -105,6 +105,13 @@ class PPIMeanEstimator:
             - If labeled ``y_true`` values are constant.
             - If there are fewer than 2 labeled or fewer than 2 unlabeled samples.
             - If ``confidence_level`` is not in ``(0, 1)``.
+
+        Notes
+        -----
+        The rectifier uses the proxy of the labeled rows only and the proxy mean uses the proxy of
+        the unlabeled rows only; ``n_proxy`` nevertheless counts all rows because, with ``power_tuning=True``,
+        the proxy variance used to tune λ is pooled over all of them. The tuned λ normalises the label-proxy covariance
+        by ``n_true - 1`` and is not clipped to ``[0, 1]``.
         """
         ppi_dataset = self._engine._preprocess(y_true, y_proxy)
         y_true_labeled, _, y_proxy_unlabeled = ppi_dataset
