@@ -88,12 +88,12 @@ When the proxy is informative (high covariance with human labels), $\hat{\lambda
 
 ### Comparison with `ppi_py`
 
-Like the `ppi_py` package (version 0.2.3, `ppi_py.ppi.ppi_mean_pointestimate`), the mean estimate uses the labeled proxies only in the bias rectifier and the unlabeled proxies only in the proxy mean. The tuning of $\hat{\lambda}$ also uses the labeled proxies, through their covariance with the human labels, and pools all $n+N$ proxies only in the variance as the denominator.
+Like the `ppi_py` package (version 0.2.3, `ppi_py.ppi.ppi_mean_pointestimate`), the mean estimate uses the labeled proxies only in the bias rectifier and the unlabeled proxies only in the proxy mean, and the tuning of $\hat{\lambda}$ pools all $n+N$ proxies for the variance in its denominator.
 
 The tuned $\hat{\lambda}$ differs from the one in `ppi_py` in two ways:
 
 - The covariance between human and proxy labels is normalised by $n-1$ instead of $n$, a difference that vanishes as $n$ grows.
-- $\hat{\lambda}$ is not clipped to $[0, 1]$. When the optimal $\lambda$ lies outside this interval, leaving it unclipped gives a narrower confidence interval.
+- $\hat{\lambda}$ is not clipped to $[0, 1]$, which gives a narrower confidence interval when the optimal $\lambda$ lies outside this interval.
 
 Neither difference affects the validity of the confidence intervals.
 
