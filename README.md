@@ -69,9 +69,15 @@ And look at our practical [quickstart](https://glide-py.readthedocs.io/en/latest
 
 Explore the full [documentation](https://glide-py.readthedocs.io/en/latest/) — from practical tutorials and user guides to scientific deep dives into the methods behind GLIDE.
 
+## 🙋 Getting Help
+
+Have a question or an idea you'd like to discuss? Head over to [GitHub Discussions](https://github.com/EmertonData/glide/discussions).
+
+Found a bug or want to request a specific feature? Open an [issue](https://github.com/EmertonData/glide/issues).
+
 ## 🤝 Contributing
 
-Contributions are welcome! Please read the [contributing guide](https://github.com/EmertonData/glide/blob/main/CONTRIBUTING.md) for setup instructions, an architectural overview, and the checklist to follow before opening a pull request. Feel free to open an [issue](https://github.com/EmertonData/glide/issues) to report a bug or suggest a feature.
+Contributions are welcome! Please read the [contributing guide](https://github.com/EmertonData/glide/blob/main/CONTRIBUTING.md) for setup instructions, an architectural overview, and the checklist to follow before opening a pull request.
 
 ## 🔢 Versioning
 
