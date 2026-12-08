@@ -88,7 +88,7 @@ The statistical framework behind the library is described in a companion methods
 
 `GLIDE` has reached practitioner and research audiences alike. It was the subject of a tutorial at PyData Amsterdam 2026 [@martinon2026pydata], will be presented at Compute! Paris 2026 [@martinon2026compute] and at the AI4Good workshop at NeurIPS 2026 in Paris [@merad2026industrializing].
 
-`GLIDE` has been developed in public since its first commit in March 2026, shipping 13 releases, and has attracted more than a hundred stars. A team of six people have contributed to the repository. It is disseminated through a monthly newsletter.Beyond the open-source community, the package has already been used in several missions delivered by Emerton Data, a consulting firm, to evaluate industrialized GenAI systems with limited human annotation budgets.
+`GLIDE` has been developed in public since its first commit in March 2026, shipping 13 releases, and has attracted more than a hundred stars. A team of six people have contributed to the repository. It is disseminated through a monthly newsletter. Beyond the open-source community, the package has already been used in several missions delivered by Emerton Data, a consulting firm, to evaluate industrialized GenAI systems with limited human annotation budgets.
 
 # Code availability
 
