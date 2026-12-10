@@ -28,8 +28,7 @@ def _compute_tuning_parameter(
     cov = cov_matrix[0, 1]
     var_proxy_labeled = cov_matrix[1, 1]
     denom = var_proxy_labeled + var_proxy_unlabeled
-    lambda_ = cov / denom
-    return lambda_
+    return cov / denom
 
 
 def _compute_bootstrap_mean_estimates(
@@ -44,5 +43,4 @@ def _compute_bootstrap_mean_estimates(
     z = rng.standard_normal(n_bootstrap)
     unlabeled_means = mean_proxy_unlabeled + z * np.sqrt(var_proxy_unlabeled)
     rectifiers = bootstrap_y_true_means - lambda_ * bootstrap_y_proxy_labeled_means
-    bootstrap_mean_estimates = lambda_ * unlabeled_means + rectifiers
-    return bootstrap_mean_estimates
+    return lambda_ * unlabeled_means + rectifiers

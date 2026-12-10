@@ -187,7 +187,7 @@ class StratifiedPTDMeanEstimator:
         classical_confidence_interval = StratifiedClassicalMeanEstimator().estimate(y_true, groups).confidence_interval
         n_labeled = int(np.sum(~np.isnan(y_true)))
         effective_sample_size = floor(n_labeled * classical_confidence_interval.var / confidence_interval.var)
-        result = PredictionPoweredMeanInferenceResult(
+        return PredictionPoweredMeanInferenceResult(
             confidence_interval=confidence_interval,
             metric_name=metric_name,
             estimator_name=self.__class__.__name__,
@@ -195,4 +195,3 @@ class StratifiedPTDMeanEstimator:
             n_proxy=n_samples,
             effective_sample_size=effective_sample_size,
         )
-        return result

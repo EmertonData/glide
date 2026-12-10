@@ -39,8 +39,7 @@ def build_fixtures() -> dict:
                 "effective_sample_size": ppi_result.effective_sample_size,
             }
         )
-    fixtures = {"simulate": simulate_fixtures}
-    return fixtures
+    return {"simulate": simulate_fixtures}
 
 
 if __name__ == "__main__":

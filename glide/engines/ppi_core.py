@@ -12,8 +12,7 @@ def _compute_tuning_parameter(
     power_tuning: bool,
 ) -> float:
     if not power_tuning:
-        lambda_ = 1.0
-        return lambda_
+        return 1.0
     n_labeled = len(y_true)
     n_unlabeled = len(y_proxy_unlabeled)
     y_proxy_all = np.hstack([y_proxy_labeled, y_proxy_unlabeled])
@@ -24,8 +23,7 @@ def _compute_tuning_parameter(
     cov = np.cov(y_true, y_proxy_labeled, ddof=1)[0, 1]
     var = np.var(y_proxy_all, ddof=1)
     factor = 1 + n_labeled / n_unlabeled
-    lambda_ = cov / (factor * var)
-    return lambda_
+    return cov / (factor * var)
 
 
 def _compute_mean_estimate(
@@ -36,8 +34,7 @@ def _compute_mean_estimate(
 ) -> float:
     rectifier = np.mean(y_true) - lambda_ * np.mean(y_proxy_labeled)
     proxy_mean = lambda_ * np.mean(y_proxy_unlabeled)
-    mean_estimate = proxy_mean + rectifier
-    return mean_estimate
+    return proxy_mean + rectifier
 
 
 def _compute_std_estimate(
@@ -52,5 +49,4 @@ def _compute_std_estimate(
     proxy_projections = lambda_ * y_proxy_unlabeled
     proxy_var = np.var(proxy_projections, ddof=1) / n_unlabeled
     var_estimate = rectifier_var + proxy_var
-    std_estimate = np.sqrt(var_estimate)
-    return std_estimate
+    return np.sqrt(var_estimate)
