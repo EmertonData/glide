@@ -22,7 +22,7 @@ def dataset():
     n_clusters_per_batch = 8
     n_labeled_clusters_per_batch = 3
 
-    y_true_oracle, y_proxy, batches, clusters = generate_batched_clustered_binary_dataset(
+    y_true_oracle, _, batches, clusters = generate_batched_clustered_binary_dataset(
         n_samples=[n_samples_per_batch] * n_batches,
         n_clusters=[n_clusters_per_batch] * n_batches,
         true_mean=[0.5] * n_batches,
