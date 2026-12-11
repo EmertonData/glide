@@ -137,7 +137,7 @@ def _validate_literal(arg: str, name: str, allowed: list[str]) -> None:
 
 def _validate_is_integer(param: int, name: str) -> None:
     if (not isinstance(param, (int, np.integer))) or isinstance(param, bool):
-        raise ValueError(f"'{name}' must be an integer; got {param!r}.")
+        raise TypeError(f"'{name}' must be an integer; got {param!r}.")
 
 
 def _validate_sample_sizes(

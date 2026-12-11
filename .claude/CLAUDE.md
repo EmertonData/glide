@@ -170,7 +170,8 @@ Do not use needless type conversions like `float()` or `int()` unless required b
 
 ### Error Handling
 
-- Raise `ValueError` for invalid inputs (wrong type, out-of-range value, shape mismatch, NaN where not allowed).
+- Raise `TypeError` for a parameter of the wrong type (e.g. not an integer).
+- Raise `ValueError` for a parameter of the right type but an invalid value (out-of-range, shape mismatch, NaN where not allowed).
 - Raise `RuntimeError` for invalid state — e.g., calling a method before a required prerequisite (like `fit()` before `sample()`).
 - Never define custom exception classes.
 - Always include the bad value in the message: `f"'param' must be > 0; got {value!r}."` Terminate messages with a period.

@@ -39,9 +39,14 @@ def test_compute_probabilities_with_saturation(sampler):
 # --- sample ---
 
 
-@pytest.mark.parametrize("bad_n_samples", [0.0, True, -1, 1.5])
-def test_sample_invalid_n_samples(sampler, uncertainties, bad_n_samples):
-    with pytest.raises(ValueError, match="n_samples"):
+def test_sample_invalid_n_samples_negative(sampler, uncertainties):
+    with pytest.raises(ValueError, match="'n_samples' must be strictly positive"):
+        sampler.sample(uncertainties, n_samples=-1, random_seed=0)
+
+
+@pytest.mark.parametrize("bad_n_samples", [0.0, True, 1.5])
+def test_sample_invalid_n_samples_type(sampler, uncertainties, bad_n_samples):
+    with pytest.raises(TypeError, match="'n_samples' must be an integer"):
         sampler.sample(uncertainties, n_samples=bad_n_samples, random_seed=0)
 
 
