@@ -149,7 +149,7 @@ class AsymptoticMultiPPRM(AsymptoticRM[MultiPPIDataset, NDArray]):
         labeled_mask = ~np.isnan(y_true)
         batch_n_true = np.bincount(batch_codes[labeled_mask])
         batch_n_proxy = np.bincount(batch_codes)
-        result = PredictionPoweredMeanMonitoringResult(
+        return PredictionPoweredMeanMonitoringResult(
             metric_name=metric_name,
             monitor_name=self.__class__.__name__,
             higher_is_better=higher_is_better,
@@ -160,4 +160,3 @@ class AsymptoticMultiPPRM(AsymptoticRM[MultiPPIDataset, NDArray]):
             batch_n_true=batch_n_true,
             batch_n_proxy=batch_n_proxy,
         )
-        return result

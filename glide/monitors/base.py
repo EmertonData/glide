@@ -13,8 +13,7 @@ class AsymptoticRM(Generic[DatasetT, TuningParameterT]):
 
     def _preprocess_subset(self, fields: dict[str, NDArray], mask: NDArray) -> DatasetT:
         field_subsets = {name: field[mask] for name, field in fields.items()}
-        dataset = self._engine._preprocess(**field_subsets)
-        return dataset
+        return self._engine._preprocess(**field_subsets)
 
     def _detect(
         self,

@@ -52,44 +52,38 @@ class MeanMonitoringResult:
     @property
     def running_means(self) -> NDArray:
         """Running mean of the per-batch estimates, for each batch."""
-        result = self.confidence_sequence.running_mean_estimates
-        return result
+        return self.confidence_sequence.running_mean_estimates
 
     @property
     def confidence_bounds(self) -> NDArray:
         """Anytime-valid bound on the running mean, for each batch."""
-        result = self.confidence_sequence.confidence_bounds
-        return result
+        return self.confidence_sequence.confidence_bounds
 
     @property
     def alarms(self) -> NDArray:
         """Whether the confidence bound has crossed the alarm threshold, for each batch."""
         alternative = "smaller" if self.higher_is_better else "larger"
-        result = self.confidence_sequence.test_null_hypothesis(self.alarm_threshold, alternative)
-        return result
+        return self.confidence_sequence.test_null_hypothesis(self.alarm_threshold, alternative)
 
     @property
     def n_batches(self) -> int:
         """Number of batches monitored."""
-        result = len(self.batch_mean_estimates)
-        return result
+        return len(self.batch_mean_estimates)
 
     @property
     def drift_detected(self) -> bool:
         """Whether an alarm was raised on any batch."""
-        result = bool(self.alarms.any())
-        return result
+        return bool(self.alarms.any())
 
     @property
     def first_alarm_index(self) -> int | None:
         """Index of the first batch raising an alarm, or None if no drift was detected."""
         if not self.drift_detected:
             return None
-        result = int(self.alarms.argmax())
-        return result
+        return int(self.alarms.argmax())
 
     def _common_lines(self) -> list[str]:
-        lines = [
+        return [
             f"Metric: {self.metric_name}",
             f"Monitor: {self.monitor_name}",
             f"Number of Batches: {self.n_batches}",
@@ -100,7 +94,6 @@ class MeanMonitoringResult:
             f"Confidence Bound: {self.confidence_bounds[-1]:.3f}",
             f"Confidence Level: {self.confidence_level:.2f}",
         ]
-        return lines
 
     def __str__(self) -> str:
         """Return the multi-line textual representation of the result."""

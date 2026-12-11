@@ -33,8 +33,7 @@ class ASIMeanEngine:
 
     def _fit_tuning_parameter(self, dataset: ASIDataset, *, power_tuning: bool) -> float:
         if not power_tuning:
-            tuning_parameter = 1.0
-            return tuning_parameter
+            return 1.0
         y_true, y_proxy, sampling_probability = dataset
         labeled_indicator = ~np.isnan(y_true)
         inverse_weights = labeled_indicator / sampling_probability
@@ -42,8 +41,7 @@ class ASIMeanEngine:
         _validate_non_constant(proxy_term, "'y_proxy' values lead to constant rectifiers.")
         label_term = np.nan_to_num(y_true, nan=0.0) * inverse_weights
         variance, covariance = np.cov(proxy_term, label_term, ddof=1)[0]
-        tuning_parameter = covariance / variance
-        return tuning_parameter
+        return covariance / variance
 
     def _compute_mean_and_std(self, dataset: ASIDataset, tuning_parameter: float) -> tuple[float, float]:
         y_true, y_proxy, sampling_probability = dataset

@@ -24,8 +24,7 @@ def batches():
 
 @pytest.fixture
 def monitor():
-    monitor = AsymptoticPPRM()
-    return monitor
+    return AsymptoticPPRM()
 
 
 # --- _preprocess_subset ---

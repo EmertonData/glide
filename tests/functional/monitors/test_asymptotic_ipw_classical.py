@@ -39,8 +39,7 @@ def y(y_true, sampling_probability):
     labeled = np.random.default_rng(0).random(len(y_true)) < sampling_probability
     labeled[::4] = True
     labeled[1::4] = True
-    y = np.where(labeled, y_true, np.nan)
-    return y
+    return np.where(labeled, y_true, np.nan)
 
 
 # ── tests ──────────────────────────────────────────────────────────────────────

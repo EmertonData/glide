@@ -23,8 +23,7 @@ class ClusteredClassicalMeanEngine:
             lower=2,
             error_message=f"Need at least 2 clusters with non-NaN observations; got {n_valid_clusters}.",
         )
-        cluster_means = _compute_cluster_means(y_valid, cluster_indices)
-        return cluster_means
+        return _compute_cluster_means(y_valid, cluster_indices)
 
     def _fit_tuning_parameter(self, dataset: NDArray, *, power_tuning: bool) -> None:
         return None

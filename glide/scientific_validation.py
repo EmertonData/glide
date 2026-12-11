@@ -86,7 +86,7 @@ def run_monte_carlo(
             if "effective_sample_size" in estimates[method]:
                 effective_sample_sizes[method][seed] = estimates[method]["effective_sample_size"]
 
-    stats = {
+    return {
         method: {
             "means": means[method],
             "stds": stds[method],
@@ -96,7 +96,6 @@ def run_monte_carlo(
         }
         for method in methods
     }
-    return stats
 
 
 def compute_hits(

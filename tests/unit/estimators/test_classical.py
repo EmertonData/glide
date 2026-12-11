@@ -12,8 +12,7 @@ from glide.mean_inference_results import ClassicalMeanInferenceResult
 @pytest.fixture
 def y_array(n: int = 4, seed: int = 42) -> NDArray:
     rng = np.random.default_rng(seed)
-    y = rng.normal(loc=5.0, scale=1.0, size=n)
-    return y
+    return rng.normal(loc=5.0, scale=1.0, size=n)
 
 
 @pytest.fixture

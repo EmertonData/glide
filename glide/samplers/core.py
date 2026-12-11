@@ -13,8 +13,7 @@ def _shuffle(
 
 def _compute_cutoff_indices(cumulative_costs: NDArray, order: NDArray, budget: float) -> NDArray:
     cutoff = np.searchsorted(cumulative_costs, budget, side="right")
-    kept_indices = order[:cutoff]
-    return kept_indices
+    return order[:cutoff]
 
 
 def _build_output(kept_indices: NDArray, pi_shuffled: NDArray, xi_shuffled: NDArray) -> tuple[NDArray, NDArray]:
