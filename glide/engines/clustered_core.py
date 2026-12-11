@@ -16,8 +16,7 @@ ClusteredDataset = PPIDataset
 def _compute_cluster_means(values: NDArray, cluster_indices: NDArray) -> NDArray:
     cluster_sums = np.bincount(cluster_indices, weights=values)
     cluster_sizes = np.bincount(cluster_indices)
-    cluster_means = cluster_sums / cluster_sizes
-    return cluster_means
+    return cluster_sums / cluster_sizes
 
 
 def _preprocess(
@@ -58,5 +57,4 @@ def _preprocess(
     labeled_proxy_means = _compute_cluster_means(y_proxy_labeled, labeled_cluster_indices)
     unlabeled_proxy_means = _compute_cluster_means(y_proxy_unlabeled, unlabeled_cluster_indices)
 
-    clustered_dataset = labeled_true_means, labeled_proxy_means, unlabeled_proxy_means
-    return clustered_dataset
+    return labeled_true_means, labeled_proxy_means, unlabeled_proxy_means

@@ -96,8 +96,7 @@ class CostOptimalSampler:
             gamma_uncapped = np.sqrt((cost_ratio + prob_above) / denominator)
         else:
             gamma_uncapped = float("inf")
-        gamma = min(gamma_uncapped, 1.0 / tau)
-        return gamma
+        return min(gamma_uncapped, 1.0 / tau)
 
     def _compute_per_sample_probabilities(
         self,
@@ -105,8 +104,7 @@ class CostOptimalSampler:
         gamma: float,
         uncertainties: NDArray,
     ) -> NDArray:
-        probabilities = np.where(uncertainties > tau, 1.0, gamma * uncertainties)
-        return probabilities
+        return np.where(uncertainties > tau, 1.0, gamma * uncertainties)
 
     def _compute_objective(
         self,
@@ -120,8 +118,7 @@ class CostOptimalSampler:
         mean_pi = np.mean(pi_values)
         cost_term = y_true_cost * mean_pi + y_proxy_cost
         error_term = self._y_true_variance + np.mean(uncertainties**2 * (1.0 / pi_values - 1.0))
-        objective = cost_term * error_term
-        return objective
+        return cost_term * error_term
 
     def _find_optimal_threshold(
         self,
@@ -137,8 +134,7 @@ class CostOptimalSampler:
             # Dropping the largest candidate ensures at least one sample always exceeds tau (prob_above > 0).
             candidates = candidates[:-1]
         objectives = [self._compute_objective(tau, uncertainties, y_true_cost, y_proxy_cost) for tau in candidates]
-        optimal_tau = candidates[np.argmin(objectives)]
-        return optimal_tau
+        return candidates[np.argmin(objectives)]
 
     def sample(
         self,

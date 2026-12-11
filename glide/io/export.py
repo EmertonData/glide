@@ -50,5 +50,4 @@ def to_json(result: MeanInferenceResult) -> str:
         "width": result.confidence_interval.width,
     }
     data["confidence_interval"] = ci_dict
-    json_str = json.dumps(data, indent=2)
-    return json_str
+    return json.dumps(data, indent=2)

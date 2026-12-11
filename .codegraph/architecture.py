@@ -38,8 +38,7 @@ FILL_COLORS = {
 
 def _package_name(path: str) -> str | None:
     parts = path.split("/")
-    name = parts[1].removesuffix(".py") if parts[0] == ROOT_PACKAGE and len(parts) > 1 else None
-    return name
+    return parts[1].removesuffix(".py") if parts[0] == ROOT_PACKAGE and len(parts) > 1 else None
 
 
 def _load_import_edges() -> list[tuple[str, str]]:
@@ -51,15 +50,13 @@ def _load_import_edges() -> list[tuple[str, str]]:
         WHERE edges.kind = 'imports' AND source.kind = 'file'
     """
     with sqlite3.connect(DATABASE_PATH) as connection:
-        edges = connection.execute(query).fetchall()
-    return edges
+        return connection.execute(query).fetchall()
 
 
 def _load_module_counts() -> Counter:
     with sqlite3.connect(DATABASE_PATH) as connection:
         rows = connection.execute("SELECT file_path FROM nodes WHERE kind = 'file'").fetchall()
-    module_counts = Counter(_package_name(path) for (path,) in rows if not path.endswith("__init__.py"))
-    return module_counts
+    return Counter(_package_name(path) for (path,) in rows if not path.endswith("__init__.py"))
 
 
 def _build_packages_dot(edges: list[tuple[str, str]], module_counts: Counter) -> str:
@@ -85,14 +82,12 @@ def _build_packages_dot(edges: list[tuple[str, str]], module_counts: Counter) ->
         penwidth = 1 + min(count, 40) / 8
         lines.append(f'  "{source}" -> "{target}" [label="{count}", penwidth={penwidth:.1f}];')
     lines.append("}")
-    source_code = "\n".join(lines) + "\n"
-    return source_code
+    return "\n".join(lines) + "\n"
 
 
 def _build_modules_dot(edges: list[tuple[str, str]]) -> str:
     def is_shown(path: str) -> bool:
-        shown = _package_name(path) in MODULE_VIEW_PACKAGES and not path.endswith("__init__.py")
-        return shown
+        return _package_name(path) in MODULE_VIEW_PACKAGES and not path.endswith("__init__.py")
 
     shown_edges = sorted(
         {(source, target) for source, target in edges if source != target and is_shown(source) and is_shown(target)}
@@ -120,8 +115,7 @@ def _build_modules_dot(edges: list[tuple[str, str]]) -> str:
     for source, target in shown_edges:
         lines.append(f'  "{source}" -> "{target}";')
     lines.append("}")
-    source_code = "\n".join(lines) + "\n"
-    return source_code
+    return "\n".join(lines) + "\n"
 
 
 def _render(dot_path: Path) -> list[Path]:

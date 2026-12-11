@@ -20,10 +20,7 @@ class MultiPPIMeanEngine:
 
     def _fit_tuning_parameter(self, dataset: MultiPPIDataset, *, power_tuning: bool) -> NDArray:
         y_true, y_proxies_labeled, y_proxies_unlabeled = dataset
-        tuning_parameter = _compute_tuning_parameter(
-            y_true, y_proxies_labeled, y_proxies_unlabeled, power_tuning=power_tuning
-        )
-        return tuning_parameter
+        return _compute_tuning_parameter(y_true, y_proxies_labeled, y_proxies_unlabeled, power_tuning=power_tuning)
 
     def _compute_mean_and_std(self, dataset: MultiPPIDataset, tuning_parameter: NDArray) -> tuple[float, float]:
         y_true, y_proxies_labeled, y_proxies_unlabeled = dataset

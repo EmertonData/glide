@@ -119,7 +119,7 @@ class MultiPPIMeanEstimator:
         n_labeled, n_unlabeled = len(y_true_labeled), len(y_proxies_unlabeled)
         effective_sample_size = floor(n_labeled * classical_std**2 / std**2)
 
-        result = PredictionPoweredMeanInferenceResult(
+        return PredictionPoweredMeanInferenceResult(
             confidence_interval=confidence_interval,
             metric_name=metric_name,
             estimator_name=self.__class__.__name__,
@@ -127,4 +127,3 @@ class MultiPPIMeanEstimator:
             n_proxy=n_labeled + n_unlabeled,
             effective_sample_size=effective_sample_size,
         )
-        return result

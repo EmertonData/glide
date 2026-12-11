@@ -144,7 +144,7 @@ class AsymptoticClusteredClassicalRM(AsymptoticRM[NDArray, None]):
         )
         labeled_mask = ~np.isnan(y)
         batch_n = np.bincount(batch_codes[labeled_mask])
-        result = ClassicalMeanMonitoringResult(
+        return ClassicalMeanMonitoringResult(
             metric_name=metric_name,
             monitor_name=self.__class__.__name__,
             higher_is_better=higher_is_better,
@@ -154,4 +154,3 @@ class AsymptoticClusteredClassicalRM(AsymptoticRM[NDArray, None]):
             confidence_sequence=confidence_sequence,
             batch_n=batch_n,
         )
-        return result

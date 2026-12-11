@@ -12,8 +12,7 @@ StratifiedTuningParameter = dict[Hashable, float]
 
 class StratifiedPPIMeanEngine:
     def _preprocess(self, y_true: NDArray, y_proxy: NDArray, groups: NDArray) -> StratifiedPPIDataset:
-        stratified_dataset = _preprocess(y_true, y_proxy, groups)
-        return stratified_dataset
+        return _preprocess(y_true, y_proxy, groups)
 
     def _fit_tuning_parameter(self, dataset: StratifiedPPIDataset, *, power_tuning: bool) -> StratifiedTuningParameter:
         tuning_parameter = {}

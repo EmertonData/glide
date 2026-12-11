@@ -74,5 +74,4 @@ class UniformClusteredSampler:
         rng = np.random.default_rng(random_seed)
         selected_clusters = rng.choice(unique_clusters, size=n_clusters, replace=False)
 
-        xi = np.isin(clusters, selected_clusters).astype(int)
-        return xi
+        return np.isin(clusters, selected_clusters).astype(int)

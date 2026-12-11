@@ -79,10 +79,9 @@ class IPWClassicalMeanEstimator:
         tuning_parameter = self._engine._fit_tuning_parameter(dataset, power_tuning=False)
         mean, std = self._engine._compute_mean_and_std(dataset, tuning_parameter)
         ci = CLTConfidenceInterval(mean=mean, std=std, confidence_level=confidence_level)
-        result = ClassicalMeanInferenceResult(
+        return ClassicalMeanInferenceResult(
             confidence_interval=ci,
             metric_name=metric_name,
             estimator_name=self.__class__.__name__,
             n=n_labeled,
         )
-        return result

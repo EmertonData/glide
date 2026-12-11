@@ -114,15 +114,15 @@ If there is no `.codegraph/` directory, skip CodeGraph entirely — indexing is 
 
 ### Return Statements
 
-Never compute in a `return` statement. Assign the result to a named variable first, then return it.
+Do not assign a value to a variable solely to return it on the next line; return it directly. Only assign a named variable first when it is used more than once, or when the name itself adds clarity a reader would otherwise lack.
 
 ```python
 # BAD
-return a * b + c
-
-# GOOD
 result = a * b + c
 return result
+
+# GOOD
+return a * b + c
 ```
 
 ### Type Annotations

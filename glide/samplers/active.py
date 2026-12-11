@@ -64,12 +64,10 @@ class ActiveSampler:
         squared_uncertainties = np.power(uncertainties, 2)
 
         def objective(pi: NDArray) -> float:
-            result = np.sum(squared_uncertainties / pi)
-            return result
+            return np.sum(squared_uncertainties / pi)
 
         def jacobian(pi: NDArray) -> NDArray:
-            gradient = -squared_uncertainties / np.power(pi, 2)
-            return gradient
+            return -squared_uncertainties / np.power(pi, 2)
 
         bounds = Bounds(lb=np.zeros(n), ub=np.ones(n))
         n_samples_constraint = LinearConstraint(np.ones((1, n)), lb=n_samples, ub=n_samples)
@@ -82,8 +80,7 @@ class ActiveSampler:
             bounds=bounds,
             options={"maxiter": 100},
         )
-        result = np.minimum(optimization_result.x, 1.0)
-        return result
+        return np.minimum(optimization_result.x, 1.0)
 
     def sample(
         self,

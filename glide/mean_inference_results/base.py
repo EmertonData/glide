@@ -14,8 +14,7 @@ class MeanInferenceResult:
     @property
     def width(self) -> float:
         """Width of the confidence interval."""
-        result = self.confidence_interval.width
-        return result
+        return self.confidence_interval.width
 
     @property
     def mean(self) -> float:

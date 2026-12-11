@@ -159,8 +159,7 @@ def test_neyman_allocation_yields_narrower_ci_than_proportional():
         y_true_ppi = simulate_annotation(y_true_full, xi)
 
         # Estimate using stratified PPI
-        result = StratifiedPPIMeanEstimator().estimate(y_true_ppi, y_proxy_full, groups_full)
-        return result
+        return StratifiedPPIMeanEstimator().estimate(y_true_ppi, y_proxy_full, groups_full)
 
     neyman_result = pipeline("neyman")
     proportional_result = pipeline("proportional")

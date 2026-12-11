@@ -133,7 +133,7 @@ class ClusteredPPIMeanEstimator:
         n_labeled = np.sum(~np.isnan(y_true))
         classical_confidence_interval = ClusteredClassicalMeanEstimator().estimate(y_true, clusters).confidence_interval
         effective_sample_size = floor(n_labeled * classical_confidence_interval.var / confidence_interval.var)
-        result = PredictionPoweredMeanInferenceResult(
+        return PredictionPoweredMeanInferenceResult(
             confidence_interval=confidence_interval,
             metric_name=metric_name,
             estimator_name=self.__class__.__name__,
@@ -141,4 +141,3 @@ class ClusteredPPIMeanEstimator:
             n_proxy=len(y_proxy),
             effective_sample_size=effective_sample_size,
         )
-        return result

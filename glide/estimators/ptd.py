@@ -155,7 +155,7 @@ class PTDMeanEstimator:
         )
         classical_confidence_interval = ClassicalMeanEstimator().estimate(y_true_filtered).confidence_interval
         effective_sample_size = floor(n_labeled * classical_confidence_interval.var / confidence_interval.var)
-        result = PredictionPoweredMeanInferenceResult(
+        return PredictionPoweredMeanInferenceResult(
             confidence_interval=confidence_interval,
             metric_name=metric_name,
             estimator_name=self.__class__.__name__,
@@ -163,4 +163,3 @@ class PTDMeanEstimator:
             n_proxy=n_labeled + n_unlabeled,
             effective_sample_size=effective_sample_size,
         )
-        return result

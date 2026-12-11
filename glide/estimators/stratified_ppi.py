@@ -138,7 +138,7 @@ class StratifiedPPIMeanEstimator:
         )
         classical_confidence_interval = StratifiedClassicalMeanEstimator().estimate(y_true, groups).confidence_interval
         effective_sample_size = floor(n_labeled * classical_confidence_interval.var / confidence_interval.var)
-        result = PredictionPoweredMeanInferenceResult(
+        return PredictionPoweredMeanInferenceResult(
             confidence_interval=confidence_interval,
             metric_name=metric_name,
             estimator_name=self.__class__.__name__,
@@ -146,4 +146,3 @@ class StratifiedPPIMeanEstimator:
             n_proxy=n_samples,
             effective_sample_size=effective_sample_size,
         )
-        return result

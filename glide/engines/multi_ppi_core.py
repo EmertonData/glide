@@ -13,8 +13,7 @@ def _compute_tuning_parameter(
 ) -> NDArray:
     n_proxies = y_proxies_labeled.shape[1]
     if not power_tuning:
-        lambdas_ = np.full(n_proxies, 1 / np.sqrt(n_proxies))
-        return lambdas_
+        return np.full(n_proxies, 1 / np.sqrt(n_proxies))
     n_labeled = len(y_true)
     n_unlabeled = len(y_proxies_unlabeled)
     y_proxies_all = np.vstack([y_proxies_labeled, y_proxies_unlabeled])
@@ -42,8 +41,7 @@ def _compute_mean_estimate(
 ) -> float:
     rectifier = np.mean(y_true) - lambdas_ @ np.mean(y_proxies_labeled, axis=0)
     proxy_mean = lambdas_ @ np.mean(y_proxies_unlabeled, axis=0)
-    mean_estimate = proxy_mean + rectifier
-    return mean_estimate
+    return proxy_mean + rectifier
 
 
 def _compute_std_estimate(
@@ -59,5 +57,4 @@ def _compute_std_estimate(
     proxy_projections = y_proxies_unlabeled @ lambdas_
     proxy_var = np.var(proxy_projections, ddof=1) / n_unlabeled
     var_estimate = rectifier_var + proxy_var
-    std_estimate = np.sqrt(var_estimate)
-    return std_estimate
+    return np.sqrt(var_estimate)
