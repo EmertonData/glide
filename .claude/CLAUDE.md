@@ -23,6 +23,7 @@ make pre-commit    # Run pre-commit hooks via prek (not the standard pre-commit 
 make execute-notebooks # Execute all Jupyter notebooks (on a copy in build/docs/)
 make doc-build     # Render build/docs/ without executing notebooks (run after execute-notebooks)
 make doc            # Build and serve documentation locally with MkDocs
+make doc-fast       # Same as doc, without executing notebooks
 make landing-tests  # Run Node tests for the landing-page PPI widget (requires Node; see .nvmrc)
 make check-landing-fixtures # Regenerate docs/landing/tests/fixtures.json from glide-py and fail if it drifted from the committed version
 ```

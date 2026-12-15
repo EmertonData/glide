@@ -47,6 +47,9 @@ _sync-doc:
 doc: _sync-doc
 	uv run mkdocs serve --strict
 
+doc-fast: _sync-doc
+	MKDOCS_EXECUTE_NOTEBOOKS=false uv run mkdocs serve --strict
+
 doc-build: _sync-doc
 	MKDOCS_DOCS_DIR=$(BUILD_DOCS_DIR) MKDOCS_EXECUTE_NOTEBOOKS=false uv run mkdocs build --strict --site-dir site
 
