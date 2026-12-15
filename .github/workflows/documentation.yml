@@ -58,7 +58,10 @@ jobs:
           version-name: stable
 
       - name: Upload the pull request preview
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        if: >-
+          github.event_name == 'pull_request'
+          && github.event.pull_request.head.repo.full_name == github.repository
+          && github.event.pull_request.user.login != 'dependabot[bot]'
         uses: readthedocs/upload-action@v1
         with:
           token: ${{ secrets.READTHEDOCS_TOKEN }}

@@ -18,6 +18,8 @@ Welcome to GLIDE. This checklist points a new contributor to the right material 
 - [ ] Set up CodeGraph by following the CodeGraph part of the "Setup" section of the Contributing guide: it indexes the codebase so that AI coding agents can explore it faster.
 - [ ] Confirm you can run `make lint`, `make type-check`, and `make tests` locally without errors on a clean checkout.
 
+Note: `make doc` builds and serves the full site locally, but it executes every tutorial notebook and takes 10+ minutes. To preview a change that does not touch any notebook or code, run `MKDOCS_EXECUTE_NOTEBOOKS=false make doc` instead, which skips the execution.
+
 ### 2. Ways of working
 
 - [ ] Read `CONTRIBUTING.md` in full: covers the issue → branch → PR → review → merge flow and the step-by-step recipes for adding a new estimator/sampler/monitor.
