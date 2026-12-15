@@ -1,4 +1,4 @@
-.PHONY: tests architecture
+.PHONY: tests architecture build
 
 UNIT_DIRS = glide tests/unit
 FUNCTIONAL_DIRS = tests/functional
@@ -39,15 +39,16 @@ coverage:
 		--cov-report xml \
 		$(UNIT_DIRS)
 
+BUILD_DOCS_DIR = build/docs
+
 _sync-doc:
 	uv sync --group doc
 
 doc: _sync-doc
-	if [ -n "$$READTHEDOCS_OUTPUT" ]; then \
-		uv run mkdocs build --site-dir "$$READTHEDOCS_OUTPUT/html"; \
-	else \
-		uv run mkdocs serve; \
-	fi
+	uv run mkdocs serve --strict
+
+doc-build: _sync-doc
+	MKDOCS_DOCS_DIR=$(BUILD_DOCS_DIR) MKDOCS_EXECUTE_NOTEBOOKS=false uv run mkdocs build --strict --site-dir site
 
 branch:
 	@test -n "$(name)" || (echo "Usage: make branch name=<branch-name>"; exit 1)
@@ -64,14 +65,18 @@ architecture-modules:
 landing-tests:
 	node --test docs/landing/tests/*.mjs
 
-test-notebooks:
-	@find docs -name "*.ipynb" ! -path "*/generated/*" | while read notebook; do \
-		echo "Testing $$notebook..."; \
-		if ! uv run papermill "$$notebook" /dev/null > /tmp/nb_$$.log 2>&1; then \
+execute-notebooks: _sync-doc
+	rm -rf $(BUILD_DOCS_DIR)
+	mkdir -p build
+	cp -r docs $(BUILD_DOCS_DIR)
+	@find $(BUILD_DOCS_DIR) -name "*.ipynb" ! -path "*/generated/*" | while read notebook; do \
+		echo "Executing $$notebook..."; \
+		if ! uv run papermill "$$notebook" "$$notebook.executed" > /tmp/nb_$$.log 2>&1; then \
 			cat /tmp/nb_$$.log | grep -v -E "(UserWarning|Executing:|Output Notebook|warnings.warn)"; \
 			exit 1; \
 		fi; \
-	done && printf "test-notebooks%-50s\033[32mPassed\033[0m\n" | tr ' ' '.'
+		mv "$$notebook.executed" "$$notebook"; \
+	done && printf "execute-notebooks%-47s\033[32mPassed\033[0m\n" | tr ' ' '.'
 
 clean:
 	rm -rf .cache
@@ -79,6 +84,7 @@ clean:
 	rm -rf .pytest_cache
 	rm -rf .coverage coverage.xml htmlcov
 	rm -rf site
+	rm -rf build/docs
 	rm -rf dist
 	rm -rf docs/generated_examples
 	rm -rf architecture

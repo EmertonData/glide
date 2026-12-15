@@ -1,4 +1,5 @@
 site_name: Glide
+docs_dir: !ENV [MKDOCS_DOCS_DIR, docs]
 site_url: https://glide-py.readthedocs.io/en/latest/
 site_description: "Helping humans ride the GenAI evaluation wave"
 site_author: Glide Team
@@ -56,13 +57,7 @@ plugins:
             separate_signature: true
   - mkdocs-jupyter:
       include_source: true
-      execute: true
-      execute_ignore:
-        - "*/scientific_validation/estimators/ipwptd.ipynb"
-        - "*/scientific_validation/estimators/clustered_ptd.ipynb"
-        - "*/scientific_validation/estimators/multi_ptd.ipynb"
-        - "*/scientific_validation/estimators/stratified_ptd.ipynb"
-        - "*/scientific_validation/estimators/ptd.ipynb"
+      execute: !ENV [MKDOCS_EXECUTE_NOTEBOOKS, true]
 
 markdown_extensions:
   - attr_list
