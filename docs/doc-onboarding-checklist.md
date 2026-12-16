@@ -13,12 +13,12 @@ Welcome to GLIDE. This checklist points a new contributor to the right material 
 ### 1. Local setup and software engineering practices
 
 - [ ] Clone the GLIDE GitHub repository locally.
-- [ ] Follow the "Setup" section of the Contributing guide in the online documentation: install `uv`, run `make venv`, verify with `make tests`, install the pre-commit hooks with `uv run prek install`, and optionally run `make test-notebooks`.
+- [ ] Follow the "Setup" section of the Contributing guide in the online documentation: install `uv`, run `make venv`, verify with `make tests`, install the pre-commit hooks with `uv run prek install`, and optionally run `make execute-notebooks`.
 - [ ] Read `.claude/CLAUDE.md` which details the module breakdown, how `tests/unit/` and `tests/functional/` mirror it, the coverage/mocking/naming/typing conventions, and the code hygiene and consistency/propagation expectations.
 - [ ] Set up CodeGraph by following the CodeGraph part of the "Setup" section of the Contributing guide: it indexes the codebase so that AI coding agents can explore it faster.
 - [ ] Confirm you can run `make lint`, `make type-check`, and `make tests` locally without errors on a clean checkout.
 
-Note: `make doc` builds and serves the full site locally, but it executes every tutorial notebook and takes 10+ minutes — don't run it just to check a small doc change. If your change doesn't touch any notebook or code, you can speed this up a lot by temporarily setting `execute: false` on the `mkdocs-jupyter` plugin in `mkdocs.yml` before running `make doc` locally (revert it before committing).
+Note: `make doc` builds and serves the full site locally, but it executes every tutorial notebook and takes 10+ minutes. To preview a change that does not touch any notebook or code, run `make doc-fast` instead, which skips the execution.
 
 ### 2. Ways of working
 

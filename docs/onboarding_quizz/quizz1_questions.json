@@ -55,7 +55,7 @@
     "explanation": "Small, minimal arrays keep the unit test suite fast to run, which matters since it executes on every commit and in CI."
   },
   {
-    "question": "You renamed a public method used inside several tutorial notebooks. Is running `make test-notebooks` worth it before opening the pull request?",
+    "question": "You renamed a public method used inside several tutorial notebooks. Is running `make execute-notebooks` worth it before opening the pull request?",
     "options": [
       "Yes: it touches existing notebooks",
       "Yes: required before every pull request",

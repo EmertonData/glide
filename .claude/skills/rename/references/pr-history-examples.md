@@ -46,7 +46,7 @@ colors = {"True only": "steelblue", "Clustered PPI++": "darkorange", "Proxy only
 ax.plot(correlations, ess_mean, marker="o", color="darkorange", label="Clustered PPI++ ESS (mean)")
 ```
 
-Lesson: a display string used as a dict key must be renamed at every definition and lookup site in lockstep (here, later lookups like `raw_stats[correlation]["Cluster PPI++"]`), or the mismatch surfaces at runtime as a `KeyError` instead of at diff time. `make test-notebooks` catches this class of stray even when a grep pass scoped to the class name alone misses the separate display-string variant.
+Lesson: a display string used as a dict key must be renamed at every definition and lookup site in lockstep (here, later lookups like `raw_stats[correlation]["Cluster PPI++"]`), or the mismatch surfaces at runtime as a `KeyError` instead of at diff time. `make execute-notebooks` catches this class of stray even when a grep pass scoped to the class name alone misses the separate display-string variant.
 
 ## 4. Words derived from the same root, not the literal old identifier
 
