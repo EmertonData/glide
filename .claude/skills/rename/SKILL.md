@@ -93,7 +93,7 @@ make lint
 make type-check
 make tests
 make coverage
-make test-notebooks
+make execute-notebooks
 ```
 
 - `make tests` runs with `--doctest-modules` (catches stale doctest imports/examples) and chains `check-landing-fixtures` (catches a stale import in `docs/landing/tests/generate_fixtures.py`).

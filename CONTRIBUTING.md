@@ -52,13 +52,13 @@ uv run prek install
 
 **5. Testing notebooks locally (optional):**
 
-The project includes example notebooks in `docs/`. To test all notebooks locally:
+The project includes example notebooks in `docs/`. To execute all notebooks locally (on a copy in `build/docs/`, your `docs/` folder is never modified):
 
 ```bash
-make test-notebooks
+make execute-notebooks
 ```
 
-Note: Notebook testing also runs in CI for all pull requests, so local testing is optional. The CI workflow ensures notebooks are executed and validated before merge.
+Note: Notebooks are also executed in CI for all pull requests, so local execution is optional. The CI workflow ensures notebooks are executed and validated before merge.
 
 **6. Install CodeGraph:**
 
@@ -280,6 +280,8 @@ Corrections, clarifications, and new examples live in `docs/`. Build the docs lo
 ```bash
 make doc
 ```
+
+Both `make doc` and CI's `make doc-build` run with `--strict`, so a warning fails the same way locally as in CI. The only difference is that `make doc` serves `docs/` directly with its own per-notebook cache for fast iteration, while `make doc-build` renders the pre-executed, cache-free copy that CI produces with `make execute-notebooks`.
 
 ### 4. Repository hygiene
 
