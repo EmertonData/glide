@@ -72,7 +72,7 @@ default-groups = ["dev"]
 [tool.ruff]
 line-length = 120
 fix = true
-lint.extend-select = ["E", "F", "FBT", "I", "RUF", "D102", "D105", "B028", "B905", "PT011", "PT018", "RET504"]
+lint.extend-select = ["B", "E", "F", "FBT", "I", "RUF", "D102", "D105", "PT011", "PT018", "RET504"]
 
 [tool.ty.analysis]
 respect-type-ignore-comments = true
