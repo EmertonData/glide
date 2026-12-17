@@ -8,7 +8,7 @@ description: Handle open dependabot PRs automatically. Finds the oldest open dep
 Processes the oldest open dependabot PR and makes it ready for maintainer review. Applies the dependency bump to the branch first, then merges the latest main to ensure the branch is conflict-free.
 
 **Dependency types:**
-- **Direct**: declared in `pyproject.toml` — bump the version constraint and regenerate the lock file. If the package is `numpy` or `scipy`, also keep `docs/getting-started/installation.md` in sync (see 3b).
+- **Direct**: declared in `pyproject.toml` — bump the version constraint and regenerate the lock file. If the package is in `[project].dependencies`, this is also a SPEC 0-governed bound: see 3b for the extra check before bumping, and for keeping `docs/getting-started/installation.md` in sync.
 - **Indirect-python**: transitive dep, not in `pyproject.toml` — regenerate the lock file only.
 - **GitHub Actions**: bump the action version in workflow files.
 
@@ -47,19 +47,33 @@ git checkout <headRefName>
 
 #### 3b. Apply the version bump
 
-**Direct PR:** run `uv add` for this entry, then regenerate the lock file:
-
-- `[project].dependencies` → `uv add "<package>>=<target-version>"`
-- `[dependency-groups] dev` → `uv add --group dev "<package>>=<target-version>"`
-- `[dependency-groups] doc` → `uv add --group doc "<package>>=<target-version>"`
-
-Preserve the existing constraint operator.
+**Direct PR, `[dependency-groups] dev` or `doc`:** these aren't SPEC 0-governed — bump freely:
 
 ```bash
+uv add --group dev "<package>>=<target-version>"   # or --group doc
 make venv
 ```
 
-If `<package>` is `numpy` or `scipy`, CLAUDE.md requires `docs/getting-started/installation.md` to list the same lower bound as `pyproject.toml`. That file has one bullet per runtime dependency, each ending in `>= <version>`; update the bullet for `<package>` so its version matches `<target-version>`, in the same commit. Note in the Step 3g comment that this is a documented minimum-version change and the maintainer should consider a `CHANGELOG.md` entry under `[Next release]` (do not add the entry yourself).
+**Direct PR, `[project].dependencies`:** CLAUDE.md requires these lower bounds to track the SPEC 0 floor, never older than it — but SPEC 0 is a floor, not a ceiling, so a bound that already sits at or above the floor is not a drift to "fix". Before bumping, fetch <https://scientific-python.org/specs/spec-0000/> and read its support-window chart for `<package>`: find the oldest minor version whose support window still covers today.
+
+**Current `pyproject.toml` constraint already at or above that floor:** the bump isn't required by SPEC 0. Don't touch `pyproject.toml`, `uv.lock`, or `installation.md`. Close the dependabot PR without merging instead:
+
+```bash
+gh pr close <number> --comment "Not merging: \`pyproject.toml\`'s current \`<package><old-constraint>\` already satisfies SPEC 0's floor for this quarter (\`>=<spec0-floor>\`). This skill only raises \`[project].dependencies\` floors when SPEC 0 requires it. Closing without merging."
+```
+
+Skip the rest of Step 3 for this PR and go straight to Step 4.
+
+**Current `pyproject.toml` constraint older than that floor:** bump it to restore compliance:
+
+```bash
+uv add "<package>>=<target-version>"
+make venv
+```
+
+CLAUDE.md also requires `docs/getting-started/installation.md` to list the same lower bound as `pyproject.toml`. Each runtime dependency has exactly one bullet there of the form `- [<package>](<url>) >= <version>`; find the bullet starting with `- [<package>]` and replace the version after `>= ` with `<target-version>`, leaving the link text and URL unchanged. Note in the Step 3g comment that this is a documented minimum-version change and the maintainer should consider a `CHANGELOG.md` entry under `[Next release]` (do not add the entry yourself).
+
+Preserve the existing constraint operator in all cases.
 
 **Indirect-python PR:** no `pyproject.toml` change. Regenerate the lock file only:
 
@@ -113,6 +127,14 @@ git add uv.lock
 git add .github/workflows/
 ```
 
+**`docs/getting-started/installation.md` conflicts:** don't hand-resolve the diff. Once `pyproject.toml`'s own conflicts are settled, regenerate each `[project].dependencies` bullet straight from the resolved `pyproject.toml`, so the two files can't disagree. Remove all conflict markers.
+
+```bash
+git add docs/getting-started/installation.md
+```
+
+Before continuing, confirm `pyproject.toml` and `docs/getting-started/installation.md` list the same lower bound for every `[project].dependencies` package — whether or not either file had a conflict.
+
 If `make venv` fails during conflict resolution, abort the merge (`git merge --abort`), check out `main`, record the failure, notify the user, and stop.
 
 #### 3e. Commit the merge resolution
@@ -165,7 +187,7 @@ git checkout main
 
 ### Step 4 — Final summary
 
-Print the PR number, package/action name, type (direct / indirect-python / github-actions), and outcome (e.g. "processed and pushed" or "failed: <reason>").
+Print the PR number, package/action name, type (direct / indirect-python / github-actions), and outcome (e.g. "processed and pushed", "closed without merging: SPEC 0 floor already satisfied", or "failed: <reason>").
 
 ---
 
@@ -176,5 +198,6 @@ Print the PR number, package/action name, type (direct / indirect-python / githu
 - **Never merge.** Leave approvals and merging to the maintainer.
 - **Never force-push.**
 - **Preserve constraint operators.** Never change `>=` to `==` or vice versa.
-- **Keep installation.md in sync.** Whenever a `numpy` or `scipy` lower bound changes in `pyproject.toml`, update `docs/getting-started/installation.md` in the same commit, per CLAUDE.md. Never edit `CHANGELOG.md` yourself for this — only flag it in the Step 3g comment.
+- **Keep installation.md in sync.** Whenever a `[project].dependencies` lower bound changes in `pyproject.toml`, update `docs/getting-started/installation.md` in the same commit, per CLAUDE.md. Never edit `CHANGELOG.md` yourself for this — only flag it in the Step 3g comment.
+- **SPEC 0 is a floor, not a ceiling.** Never raise a `[project].dependencies` bound just because dependabot suggests it. Check the live SPEC 0 support-window chart first (3b) and only bump when the current bound has actually fallen below it; otherwise close the PR without merging.
 - **Oldest PR first.** Always select the PR with the lowest number, and process only that single PR per invocation — if others remain open, list them in the Step 4 summary but leave them for a separate invocation, even if the user asks to keep going.
