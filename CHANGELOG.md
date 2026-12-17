@@ -23,7 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### 🔄 Changed
 - Documentation of the proxy convention of prediction-powered estimators and of the validation scope of the monitors.
-- Dropped Python 3.12 support. Minimum supported versions now follow SPEC 0: Python 3.13, `numpy>=2.5.5` and `scipy>=1.16.0`.
+- Dropped Python 3.12 support. Minimum supported versions now follow SPEC 0: Python 3.13, `numpy>=2.3.0` and `scipy>=1.16.0`.
 
 ### 💛 Contributors
 Thank you to everyone who contributed to this release: @gmartinon-ed, @imerad
