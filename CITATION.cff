@@ -15,7 +15,7 @@ authors:
 repository-code: "https://github.com/EmertonData/glide"
 url: "https://glide-py.readthedocs.io"
 license: Apache-2.0
-version: 0.13.0
+version: 0.13.1
 date-released: 2026-06-01
 preferred-citation:
   type: conference-paper
