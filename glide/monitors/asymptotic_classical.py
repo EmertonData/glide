@@ -2,12 +2,12 @@ import numpy as np
 from numpy.typing import NDArray
 
 from glide.confidence_sequences import AsymptoticConfidenceSequence
-from glide.engines.classical import ClassicalMeanEngine
+from glide.engines.classical import _ClassicalMeanEngine
 from glide.mean_monitoring_results import ClassicalMeanMonitoringResult
-from glide.monitors.base import AsymptoticRM
+from glide.monitors.base import _AsymptoticRM
 
 
-class AsymptoticClassicalRM(AsymptoticRM[NDArray, None]):
+class AsymptoticClassicalRM(_AsymptoticRM[NDArray, None]):
     """Anytime-valid label-only drift monitor leveraging each batch estimate's
     standard deviation.
 
@@ -41,7 +41,7 @@ class AsymptoticClassicalRM(AsymptoticRM[NDArray, None]):
     3
     """
 
-    _engine = ClassicalMeanEngine()
+    _engine = _ClassicalMeanEngine()
 
     def detect(
         self,

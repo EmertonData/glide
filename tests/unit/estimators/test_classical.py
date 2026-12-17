@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from numpy.typing import NDArray
 
-from glide.engines.classical import ClassicalMeanEngine
+from glide.engines.classical import _ClassicalMeanEngine
 from glide.estimators import ClassicalMeanEstimator
 from glide.mean_inference_results import ClassicalMeanInferenceResult
 
@@ -24,7 +24,7 @@ def estimator() -> ClassicalMeanEstimator:
 
 
 def test_init_sets_engine(estimator):
-    assert isinstance(estimator._engine, ClassicalMeanEngine)
+    assert isinstance(estimator._engine, _ClassicalMeanEngine)
 
 
 # --- estimate ---

@@ -6,8 +6,8 @@ from numpy.typing import NDArray
 
 import glide.estimators.ppi as ppi_module
 from glide.confidence_intervals import CLTConfidenceInterval
-from glide.engines.classical import ClassicalMeanEngine
-from glide.engines.ppi import PPIMeanEngine
+from glide.engines.classical import _ClassicalMeanEngine
+from glide.engines.ppi import _PPIMeanEngine
 from glide.estimators import PPIMeanEstimator
 from glide.mean_inference_results import PredictionPoweredMeanInferenceResult
 
@@ -30,8 +30,8 @@ def estimator() -> PPIMeanEstimator:
 
 
 def test_init_sets_engines(estimator):
-    assert isinstance(estimator._engine, PPIMeanEngine)
-    assert isinstance(estimator._classical_engine, ClassicalMeanEngine)
+    assert isinstance(estimator._engine, _PPIMeanEngine)
+    assert isinstance(estimator._classical_engine, _ClassicalMeanEngine)
 
 
 # --- estimate ---

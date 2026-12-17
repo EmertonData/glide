@@ -8,9 +8,9 @@ from glide.core.validation import (
     _validate_has_no_nan,
     _validate_unique_clusters,
 )
-from glide.engines.ppi import PPIDataset
+from glide.engines.ppi import _PPIDataset
 
-ClusteredDataset = PPIDataset
+_ClusteredDataset = _PPIDataset
 
 
 def _compute_cluster_means(values: NDArray, cluster_indices: NDArray) -> NDArray:
@@ -23,7 +23,7 @@ def _preprocess(
     y_true: NDArray,
     y_proxy: NDArray,
     clusters: NDArray,
-) -> ClusteredDataset:
+) -> _ClusteredDataset:
     _validate_equal_lengths(y_true, y_proxy, clusters, names=["y_true", "y_proxy", "clusters"])
     _validate_has_no_nan(y_proxy, "y_proxy")
     _validate_has_no_nan(clusters, "clusters")

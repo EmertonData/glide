@@ -2,7 +2,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from glide.confidence_intervals import CLTConfidenceInterval
-from glide.engines.clustered_classical import ClusteredClassicalMeanEngine
+from glide.engines.clustered_classical import _ClusteredClassicalMeanEngine
 from glide.mean_inference_results import ClassicalMeanInferenceResult
 
 
@@ -31,7 +31,7 @@ class ClusteredClassicalMeanEstimator:
     """
 
     def __init__(self) -> None:
-        self._engine = ClusteredClassicalMeanEngine()
+        self._engine = _ClusteredClassicalMeanEngine()
 
     def estimate(
         self,

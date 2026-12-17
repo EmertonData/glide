@@ -3,7 +3,7 @@ from glide.mean_monitoring_results.classical import ClassicalMeanMonitoringResul
 from glide.mean_monitoring_results.prediction_powered import PredictionPoweredMeanMonitoringResult
 
 __all__ = [
-    "MeanMonitoringResult",
     "ClassicalMeanMonitoringResult",
+    "MeanMonitoringResult",
     "PredictionPoweredMeanMonitoringResult",
 ]

@@ -66,8 +66,8 @@ Pick a filename: lowercase, hyphen-separated, prefixed with the type (`feat-`, `
 ```markdown
 ## Prerequisites
 
-- `ClusteredPPIMeanEngine` should be implemented in `glide/engines/clustered_ppi.py`, composing `PPIMeanEngine`.
-- `AsymptoticRM._detect`/`_preprocess` should accept separate `label_fields` (always reoriented) and `identifier_fields` (never reoriented) parameters instead of a single `fields` list.
+- `_ClusteredPPIMeanEngine` should be implemented in `glide/engines/clustered_ppi.py`, composing `_PPIMeanEngine`.
+- `_AsymptoticRM._detect`/`_preprocess` should accept separate `label_fields` (always reoriented) and `identifier_fields` (never reoriented) parameters instead of a single `fields` list.
 ```
 
 Omit the section entirely when a ticket has no prerequisites beyond the current state of the codebase. Once a prerequisite is listed, the rest of the ticket takes it for granted — write Background, Design choices, and Implementation as if the prerequisite already merged, and point back with "(see Prerequisites)" wherever the assumption needs recalling, instead of re-explaining or re-justifying it inline.

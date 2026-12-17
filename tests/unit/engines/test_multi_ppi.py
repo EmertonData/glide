@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 import glide.engines.multi_ppi as multi_ppi_engine_module
-from glide.engines.multi_ppi import MultiPPIMeanEngine
+from glide.engines.multi_ppi import _MultiPPIMeanEngine
 
 
 @pytest.fixture
@@ -19,7 +19,7 @@ def y_proxies():
 
 @pytest.fixture
 def engine():
-    return MultiPPIMeanEngine()
+    return _MultiPPIMeanEngine()
 
 
 @pytest.fixture

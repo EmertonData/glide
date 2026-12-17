@@ -397,7 +397,7 @@ def test_validate_binary_or_nan_valid(valid):
 
 
 def test_validate_binary_or_nan_raises():
-    with pytest.raises(ValueError, match="'x' must only contain 0, 1, and np.nan"):
+    with pytest.raises(ValueError, match=r"'x' must only contain 0, 1, and np\.nan"):
         _validate_binary_or_nan(np.array([0.5, 1.0]), "x")
 
 
@@ -426,7 +426,7 @@ def test_validate_unique_clusters_valid():
 
 
 def test_validate_unique_clusters_raises_on_intersection():
-    with pytest.raises(ValueError, match="Cluster 'A' contains both labeled and unlabeled observations."):
+    with pytest.raises(ValueError, match=r"Cluster 'A' contains both labeled and unlabeled observations\."):
         _validate_unique_clusters(np.array(["A", "B"]), np.array(["A", "C"]))
 
 

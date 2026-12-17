@@ -1,14 +1,12 @@
-from typing import Generic
-
 import numpy as np
 from numpy.typing import NDArray
 
 from glide.confidence_sequences.asymptotic import _compute_asymptotic_bounds
-from glide.engines.base import DatasetT, MeanEstimationEngine, TuningParameterT
+from glide.engines.base import MeanEstimationEngine
 from glide.monitors.core import _postprocess, _preprocess
 
 
-class AsymptoticRM(Generic[DatasetT, TuningParameterT]):
+class _AsymptoticRM[DatasetT, TuningParameterT]:
     _engine: MeanEstimationEngine[DatasetT, TuningParameterT]
 
     def _preprocess_subset(self, fields: dict[str, NDArray], mask: NDArray) -> DatasetT:

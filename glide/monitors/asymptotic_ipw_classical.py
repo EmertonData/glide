@@ -2,12 +2,12 @@ import numpy as np
 from numpy.typing import NDArray
 
 from glide.confidence_sequences import AsymptoticConfidenceSequence
-from glide.engines.ipw_classical import IPWClassicalDataset, IPWClassicalMeanEngine
+from glide.engines.ipw_classical import _IPWClassicalDataset, _IPWClassicalMeanEngine
 from glide.mean_monitoring_results import ClassicalMeanMonitoringResult
-from glide.monitors.base import AsymptoticRM
+from glide.monitors.base import _AsymptoticRM
 
 
-class AsymptoticIPWClassicalRM(AsymptoticRM[IPWClassicalDataset, None]):
+class AsymptoticIPWClassicalRM(_AsymptoticRM[_IPWClassicalDataset, None]):
     """Anytime-valid label-only drift monitor for non-uniformly labeled data.
 
     It computes a per-batch inverse-probability-weighted mean of the labeled
@@ -49,7 +49,7 @@ class AsymptoticIPWClassicalRM(AsymptoticRM[IPWClassicalDataset, None]):
     5
     """
 
-    _engine = IPWClassicalMeanEngine()
+    _engine = _IPWClassicalMeanEngine()
 
     def detect(
         self,

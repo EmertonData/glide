@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 import glide.engines.classical as classical_engine_module
-from glide.engines.classical import ClassicalMeanEngine
+from glide.engines.classical import _ClassicalMeanEngine
 
 
 @pytest.fixture
@@ -14,7 +14,7 @@ def y():
 
 @pytest.fixture
 def engine():
-    return ClassicalMeanEngine()
+    return _ClassicalMeanEngine()
 
 
 @pytest.fixture

@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 import glide.engines.stratified_ppi as stratified_ppi_engine_module
-from glide.engines.stratified_ppi import StratifiedPPIMeanEngine
+from glide.engines.stratified_ppi import _StratifiedPPIMeanEngine
 
 
 @pytest.fixture
@@ -24,7 +24,7 @@ def groups():
 
 @pytest.fixture
 def engine():
-    return StratifiedPPIMeanEngine()
+    return _StratifiedPPIMeanEngine()
 
 
 @pytest.fixture

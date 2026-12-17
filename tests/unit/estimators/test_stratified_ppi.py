@@ -5,7 +5,7 @@ import pytest
 
 import glide.estimators.stratified_ppi as stratified_ppi_module
 from glide.confidence_intervals import CLTConfidenceInterval
-from glide.engines.stratified_ppi import StratifiedPPIMeanEngine
+from glide.engines.stratified_ppi import _StratifiedPPIMeanEngine
 from glide.estimators import StratifiedPPIMeanEstimator
 from glide.mean_inference_results import PredictionPoweredMeanInferenceResult
 
@@ -36,7 +36,7 @@ def estimator() -> StratifiedPPIMeanEstimator:
 
 
 def test_init_sets_engine(estimator):
-    assert isinstance(estimator._engine, StratifiedPPIMeanEngine)
+    assert isinstance(estimator._engine, _StratifiedPPIMeanEngine)
 
 
 # --- estimate ---
