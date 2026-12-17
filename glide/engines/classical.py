@@ -4,7 +4,7 @@ from numpy.typing import NDArray
 from glide.core.validation import _validate_min_samples
 
 
-class ClassicalMeanEngine:
+class _ClassicalMeanEngine:
     def _preprocess(self, y: NDArray) -> NDArray:
         not_nan_mask = ~np.isnan(y)
         y_valid = y[not_nan_mask]

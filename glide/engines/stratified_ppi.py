@@ -4,17 +4,19 @@ import numpy as np
 from numpy.typing import NDArray
 
 from glide.engines.ppi_core import _compute_mean_estimate, _compute_std_estimate, _compute_tuning_parameter
-from glide.engines.stratified_core import StratifiedDataset as StratifiedPPIDataset
 from glide.engines.stratified_core import _preprocess
+from glide.engines.stratified_core import _StratifiedDataset as _StratifiedPPIDataset
 
-StratifiedTuningParameter = dict[Hashable, float]
+_StratifiedTuningParameter = dict[Hashable, float]
 
 
-class StratifiedPPIMeanEngine:
-    def _preprocess(self, y_true: NDArray, y_proxy: NDArray, groups: NDArray) -> StratifiedPPIDataset:
+class _StratifiedPPIMeanEngine:
+    def _preprocess(self, y_true: NDArray, y_proxy: NDArray, groups: NDArray) -> _StratifiedPPIDataset:
         return _preprocess(y_true, y_proxy, groups)
 
-    def _fit_tuning_parameter(self, dataset: StratifiedPPIDataset, *, power_tuning: bool) -> StratifiedTuningParameter:
+    def _fit_tuning_parameter(
+        self, dataset: _StratifiedPPIDataset, *, power_tuning: bool
+    ) -> _StratifiedTuningParameter:
         tuning_parameter = {}
         for stratum_id, (y_true, y_proxy_labeled, y_proxy_unlabeled) in dataset.items():
             try:
@@ -26,7 +28,7 @@ class StratifiedPPIMeanEngine:
         return tuning_parameter
 
     def _compute_mean_and_std(
-        self, dataset: StratifiedPPIDataset, tuning_parameter: StratifiedTuningParameter
+        self, dataset: _StratifiedPPIDataset, tuning_parameter: _StratifiedTuningParameter
     ) -> tuple[float, float]:
         stratum_sizes = {
             stratum_id: len(y_true) + len(y_proxy_unlabeled)

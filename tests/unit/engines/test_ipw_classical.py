@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 import glide.engines.ipw_classical as ipw_classical_engine_module
-from glide.engines.ipw_classical import IPWClassicalMeanEngine
+from glide.engines.ipw_classical import _IPWClassicalMeanEngine
 
 
 @pytest.fixture
@@ -19,7 +19,7 @@ def sampling_probability():
 
 @pytest.fixture
 def engine():
-    return IPWClassicalMeanEngine()
+    return _IPWClassicalMeanEngine()
 
 
 @pytest.fixture

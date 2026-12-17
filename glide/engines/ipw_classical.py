@@ -9,11 +9,11 @@ from glide.core.validation import (
     _validate_probabilities,
 )
 
-IPWClassicalDataset = tuple[NDArray, NDArray]
+_IPWClassicalDataset = tuple[NDArray, NDArray]
 
 
-class IPWClassicalMeanEngine:
-    def _preprocess(self, y: NDArray, sampling_probability: NDArray) -> IPWClassicalDataset:
+class _IPWClassicalMeanEngine:
+    def _preprocess(self, y: NDArray, sampling_probability: NDArray) -> _IPWClassicalDataset:
         _validate_equal_lengths(y, sampling_probability, names=["y", "sampling_probability"])
         _validate_probabilities(sampling_probability)
         labeled_mask = ~np.isnan(y)
@@ -25,10 +25,10 @@ class IPWClassicalMeanEngine:
         sampling_probability_filtered = sampling_probability[non_zero_probability_mask]
         return y_filtered, sampling_probability_filtered
 
-    def _fit_tuning_parameter(self, dataset: IPWClassicalDataset, *, power_tuning: bool) -> None:
+    def _fit_tuning_parameter(self, dataset: _IPWClassicalDataset, *, power_tuning: bool) -> None:
         return None
 
-    def _compute_mean_and_std(self, dataset: IPWClassicalDataset, tuning_parameter: None) -> tuple[float, float]:
+    def _compute_mean_and_std(self, dataset: _IPWClassicalDataset, tuning_parameter: None) -> tuple[float, float]:
         y, sampling_probability = dataset
         n_samples = len(sampling_probability)
         y_filled = np.nan_to_num(y, nan=0.0)

@@ -1,7 +1,7 @@
 from numpy.typing import NDArray
 
 from glide.confidence_intervals import CLTConfidenceInterval
-from glide.engines.classical import ClassicalMeanEngine
+from glide.engines.classical import _ClassicalMeanEngine
 from glide.mean_inference_results import ClassicalMeanInferenceResult
 
 
@@ -28,7 +28,7 @@ class ClassicalMeanEstimator:
     """
 
     def __init__(self) -> None:
-        self._engine = ClassicalMeanEngine()
+        self._engine = _ClassicalMeanEngine()
 
     def estimate(
         self,

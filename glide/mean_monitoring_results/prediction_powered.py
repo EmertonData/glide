@@ -31,7 +31,8 @@ class PredictionPoweredMeanMonitoringResult(MeanMonitoringResult):
 
     def __str__(self) -> str:
         """Return the multi-line textual representation of the result."""
-        lines = self._common_lines() + [
+        lines = [
+            *self._common_lines(),
             f"batch_n_true: {self.batch_n_true.tolist()}",
             f"batch_n_proxy: {self.batch_n_proxy.tolist()}",
         ]

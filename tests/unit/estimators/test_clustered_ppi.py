@@ -6,7 +6,7 @@ from numpy.typing import NDArray
 
 import glide.estimators.clustered_ppi as clustered_ppi_module
 from glide.confidence_intervals import CLTConfidenceInterval
-from glide.engines.clustered_ppi import ClusteredPPIMeanEngine
+from glide.engines.clustered_ppi import _ClusteredPPIMeanEngine
 from glide.estimators import ClusteredPPIMeanEstimator
 from glide.mean_inference_results import PredictionPoweredMeanInferenceResult
 
@@ -35,7 +35,7 @@ def estimator() -> ClusteredPPIMeanEstimator:
 
 
 def test_init_sets_engine(estimator):
-    assert isinstance(estimator._engine, ClusteredPPIMeanEngine)
+    assert isinstance(estimator._engine, _ClusteredPPIMeanEngine)
 
 
 # --- estimate ---

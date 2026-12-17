@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from numpy.typing import NDArray
 
-from glide.engines.ipw_classical import IPWClassicalMeanEngine
+from glide.engines.ipw_classical import _IPWClassicalMeanEngine
 from glide.estimators import IPWClassicalMeanEstimator
 from glide.mean_inference_results import ClassicalMeanInferenceResult
 
@@ -28,7 +28,7 @@ def sampling_probability() -> NDArray:
 
 
 def test_init_sets_engine(estimator):
-    assert isinstance(estimator._engine, IPWClassicalMeanEngine)
+    assert isinstance(estimator._engine, _IPWClassicalMeanEngine)
 
 
 # --- estimate ---

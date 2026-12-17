@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 import glide.engines.ppi as ppi_engine_module
-from glide.engines.ppi import PPIMeanEngine
+from glide.engines.ppi import _PPIMeanEngine
 
 
 @pytest.fixture
@@ -19,7 +19,7 @@ def y_proxy():
 
 @pytest.fixture
 def engine():
-    return PPIMeanEngine()
+    return _PPIMeanEngine()
 
 
 @pytest.fixture

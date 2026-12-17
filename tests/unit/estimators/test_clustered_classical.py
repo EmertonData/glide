@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from numpy.typing import NDArray
 
-from glide.engines.clustered_classical import ClusteredClassicalMeanEngine
+from glide.engines.clustered_classical import _ClusteredClassicalMeanEngine
 from glide.estimators import ClusteredClassicalMeanEstimator
 from glide.mean_inference_results import ClassicalMeanInferenceResult
 
@@ -28,7 +28,7 @@ def estimator() -> ClusteredClassicalMeanEstimator:
 
 
 def test_init_sets_engine(estimator):
-    assert isinstance(estimator._engine, ClusteredClassicalMeanEngine)
+    assert isinstance(estimator._engine, _ClusteredClassicalMeanEngine)
 
 
 # --- estimate ---

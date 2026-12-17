@@ -13,7 +13,8 @@ class PredictionPoweredMeanInferenceResult(MeanInferenceResult):
 
     def __str__(self) -> str:
         """Return the multi-line textual representation of the result."""
-        lines = self._common_lines() + [
+        lines = [
+            *self._common_lines(),
             f"n_true: {self.n_true}",
             f"n_proxy: {self.n_proxy}",
             f"Effective Sample Size: {self.effective_sample_size:}",

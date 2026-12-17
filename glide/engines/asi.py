@@ -11,11 +11,11 @@ from glide.core.validation import (
     _validate_y_proxy,
 )
 
-ASIDataset = tuple[NDArray, NDArray, NDArray]
+_ASIDataset = tuple[NDArray, NDArray, NDArray]
 
 
-class ASIMeanEngine:
-    def _preprocess(self, y_true: NDArray, y_proxy: NDArray, sampling_probability: NDArray) -> ASIDataset:
+class _ASIMeanEngine:
+    def _preprocess(self, y_true: NDArray, y_proxy: NDArray, sampling_probability: NDArray) -> _ASIDataset:
         _validate_equal_lengths(
             y_true, y_proxy, sampling_probability, names=["y_true", "y_proxy", "sampling_probability"]
         )
@@ -31,7 +31,7 @@ class ASIMeanEngine:
         _validate_sample_sizes(~np.isnan(y_true_filtered))
         return y_true_filtered, y_proxy_filtered, sampling_probability_filtered
 
-    def _fit_tuning_parameter(self, dataset: ASIDataset, *, power_tuning: bool) -> float:
+    def _fit_tuning_parameter(self, dataset: _ASIDataset, *, power_tuning: bool) -> float:
         if not power_tuning:
             return 1.0
         y_true, y_proxy, sampling_probability = dataset
@@ -43,7 +43,7 @@ class ASIMeanEngine:
         variance, covariance = np.cov(proxy_term, label_term, ddof=1)[0]
         return covariance / variance
 
-    def _compute_mean_and_std(self, dataset: ASIDataset, tuning_parameter: float) -> tuple[float, float]:
+    def _compute_mean_and_std(self, dataset: _ASIDataset, tuning_parameter: float) -> tuple[float, float]:
         y_true, y_proxy, sampling_probability = dataset
         labeled_indicator = ~np.isnan(y_true)
         n_samples = len(sampling_probability)

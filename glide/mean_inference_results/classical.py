@@ -11,7 +11,5 @@ class ClassicalMeanInferenceResult(MeanInferenceResult):
 
     def __str__(self) -> str:
         """Return the multi-line textual representation of the result."""
-        lines = self._common_lines() + [
-            f"n: {self.n}",
-        ]
+        lines = [*self._common_lines(), f"n: {self.n}"]
         return "\n".join(lines)
