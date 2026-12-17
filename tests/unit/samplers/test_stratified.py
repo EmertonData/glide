@@ -66,7 +66,7 @@ def test_sample_invalid_n_samples_float(sampler, y_proxy, groups):
 
 def test_sample_invalid_n_samples_boolean(sampler, y_proxy, groups):
     with pytest.raises((ValueError, TypeError)):
-        sampler.sample(y_proxy, groups, True)
+        sampler.sample(y_proxy, groups, n_samples=True)
 
 
 def test_sample_n_samples_exceeds_dataset_length(sampler, y_proxy, groups):

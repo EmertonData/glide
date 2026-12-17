@@ -24,7 +24,5 @@ class ClassicalMeanMonitoringResult(MeanMonitoringResult):
 
     def __str__(self) -> str:
         """Return the multi-line textual representation of the result."""
-        lines = self._common_lines() + [
-            f"batch_n: {self.batch_n.tolist()}",
-        ]
+        lines = [*self._common_lines(), f"batch_n: {self.batch_n.tolist()}"]
         return "\n".join(lines)
