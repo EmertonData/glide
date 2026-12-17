@@ -3,12 +3,12 @@ from numpy.typing import NDArray
 
 from glide.confidence_sequences import AsymptoticConfidenceSequence
 from glide.core.validation import _validate_clusters_unique_across_batches
-from glide.engines.clustered_ppi import ClusteredPPIDataset, _ClusteredPPIMeanEngine
+from glide.engines.clustered_ppi import _ClusteredPPIDataset, _ClusteredPPIMeanEngine
 from glide.mean_monitoring_results import PredictionPoweredMeanMonitoringResult
 from glide.monitors.base import _AsymptoticRM
 
 
-class AsymptoticClusteredPPRM(_AsymptoticRM[ClusteredPPIDataset, float]):
+class AsymptoticClusteredPPRM(_AsymptoticRM[_ClusteredPPIDataset, float]):
     """Anytime-valid drift monitor combining human and proxy labels over clustered data.
 
     Computes a per-batch Clustered PPI estimate (each batch's observations are reduced

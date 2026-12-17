@@ -2,12 +2,12 @@ import numpy as np
 from numpy.typing import NDArray
 
 from glide.confidence_sequences import AsymptoticConfidenceSequence
-from glide.engines.stratified_classical import StratifiedClassicalDataset, _StratifiedClassicalMeanEngine
+from glide.engines.stratified_classical import _StratifiedClassicalDataset, _StratifiedClassicalMeanEngine
 from glide.mean_monitoring_results import ClassicalMeanMonitoringResult
 from glide.monitors.base import _AsymptoticRM
 
 
-class AsymptoticStratifiedClassicalRM(_AsymptoticRM[StratifiedClassicalDataset, None]):
+class AsymptoticStratifiedClassicalRM(_AsymptoticRM[_StratifiedClassicalDataset, None]):
     """Anytime-valid label-only drift monitor over a stratified stream.
 
     Computes a per-batch Stratified classical estimate together with its standard

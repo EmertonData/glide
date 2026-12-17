@@ -5,12 +5,12 @@ from numpy.typing import NDArray
 
 from glide.core.utils import _split_labeled_unlabeled
 from glide.core.validation import _validate_equal_lengths, _validate_has_no_nan, _validate_sample_sizes
-from glide.engines.ppi import PPIDataset
+from glide.engines.ppi import _PPIDataset
 
-StratifiedDataset = dict[Hashable, PPIDataset]
+_StratifiedDataset = dict[Hashable, _PPIDataset]
 
 
-def _preprocess(y_true: NDArray, y_proxy: NDArray, groups: NDArray) -> StratifiedDataset:
+def _preprocess(y_true: NDArray, y_proxy: NDArray, groups: NDArray) -> _StratifiedDataset:
     _validate_has_no_nan(groups, "groups")
     _validate_equal_lengths(y_true, y_proxy, groups, names=["y_true", "y_proxy", "groups"])
     _validate_has_no_nan(y_proxy, "y_proxy")
