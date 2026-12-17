@@ -32,9 +32,9 @@ Deciding whether a generative AI (GenAI) system behaves acceptably is a measurem
 
 `GLIDE` (Generated Label Inference & Debiasing Engine) brings that literature into a unified library, specialized in risk and performance estimation of complex AI systems that produce large amounts of unstructured data, such as AI agents. Most such metrics, be they accuracy, hallucination rate or unsafe-trajectory rate, are population means estimated on samples of generated outputs. Since human annotation is scarce, their estimation borrows from survey theory, where a small sample estimates a population statistic: it requires both choosing which observations humans should label and combining the resulting ground-truth labels with proxy labels.
 
-`GLIDE` addresses both needs and exposes multiple sampling designs and performance estimators behind a scikit-learn-style API. Every estimator returns a result object carrying the point estimate, the confidence interval, and the effective sample size, i.e., the number of human labels a classical survey estimator would have needed to reach the same precision. Whenever the LLM-as-judge correlates with human annotators, the effective sample size translates into direct savings in human annotations.
+`GLIDE` addresses both needs and exposes multiple sampling designs and performance estimators behind a scikit-learn-style API. Every estimator returns a result object carrying the point estimate and the confidence interval. Prediction-powered estimators additionally report the effective sample size, i.e., the number of human labels a classical survey estimator would have needed to reach the same precision. Whenever the LLM-as-judge correlates with human annotators, the effective sample size translates into direct savings in human annotations.
 
-`GLIDE` also addresses monitoring, which consists of repeated evaluations on a stream of batches, each carrying a few human labels and many proxy labels. Naively repeating an evaluation inflates the false alarm rate, so monitoring requires dedicated statistical control of multiple testing. `GLIDE` monitors return the running metric together with an anytime-valid bound (upper for a risk metric, lower for a performance metric).
+`GLIDE` also addresses monitoring, which consists of repeated evaluations on a stream of batches, each carrying a few human labels and many proxy labels. Naively repeating an evaluation inflates the false alarm rate, so monitoring requires dedicated statistical control of multiple testing. `GLIDE` monitors return the running metric together with an anytime-valid bound (lower for a risk metric, upper for a performance metric).
 
 The library is documented through runnable tutorials, a mathematical user guide, a scientific validation notebook for every prediction-powered estimator and for the shared monitoring logic, and several end-to-end case studies on public benchmarks.
 
@@ -80,15 +80,15 @@ The second is a middle layer of abstraction: most estimator families factor thei
 
 In terms of quality gates, every new component passes two lines of defense, run in continuous integration: unit tests with 100% code coverage and executed docstring examples, and functional tests of statistical properties (e.g., a stratified estimator on a single stratum must equal the uniform one). A third line of defense applies to prediction-powered components: a Monte Carlo validation notebook assessing statistical coverage, interval width, false-alarm and miscoverage rates.
 
-Regarding maintenance philosophy, `scipy` [@2020SciPy-NMeth] and `numpy` are the only runtime dependencies, our dependency support windows follow SPEC 0, and releases follow semantic versioning.
+Regarding maintenance philosophy, `scipy` [@2020SciPy-NMeth] and `numpy` [@harris2020array] are the only runtime dependencies, our dependency support windows follow SPEC 0, and releases follow semantic versioning.
 
 # Research impact statement
 
 The statistical framework behind the library is described in a companion methods paper presented at the ICML 2026 workshop on statistical frameworks for uncertainty in agentic systems [@martinon2026industrializing]. Three reproducible case studies in the documentation run full workflows on public benchmarks, whose proxy-labeled versions we release as documented datasets: agentic safety evaluation on R-Judge [@yuan-etal-2024-r], text-to-SQL accuracy on Spider [@yu-etal-2018-spider], and multilingual retrieval-augmented generation faithfulness on MEMERAG [@cruz-blandon-etal-2025-memerag]. Each released dataset carries the license of its upstream source.
 
-`GLIDE` has reached practitioner and research audiences alike. It was the subject of a tutorial at PyData Amsterdam 2026 [@martinon2026pydata], will be presented at Compute! Paris 2026 [@martinon2026compute] and at the AI4Good workshop at NeurIPS 2026 in Paris [@merad2026industrializing].
+`GLIDE` has reached practitioner and research audiences alike. It was the subject of a tutorial at PyData Amsterdam 2026 [@martinon2026pydata], was presented at Compute! Paris 2026 [@martinon2026compute], and at the AI4Good workshop at NeurIPS 2026 in Paris [@merad2026industrializing].
 
-`GLIDE` has been developed in public since its first commit in March 2026, shipping 13 releases, and has attracted more than a hundred stars. A team of six people has contributed to the repository. It is disseminated through a monthly newsletter. Beyond the open-source community, the package has already been used in several missions delivered by Emerton Data, a consulting firm, to evaluate industrialized GenAI systems with limited human annotation budgets.
+`GLIDE` has been developed in public since its first commit in March 2026, shipping 14 releases, and has attracted more than a hundred stars. A team of six people has contributed to the repository. It is disseminated through a monthly newsletter. Beyond the open-source community, the package has already been used in several missions delivered by Emerton Data, a consulting firm, to evaluate industrialized GenAI systems with limited human annotation budgets.
 
 # Code availability
 
@@ -96,7 +96,7 @@ The package can be installed from PyPI with `pip install glide-py`. The source i
 
 # AI usage disclosure
 
-Generative AI was used both to develop the software and to prepare this manuscript. Development tasks are co-designed by the tech lead with Claude Code. Developers co-implement with Claude Code. Each pull request is co-reviewed: Claude's code-review first, then a tech lead's review. For the manuscript, Claude was used to brainstorm, format, and audit the draft against the journal's guidelines. The authors take full responsibility for the result.
+Generative AI was used to develop the software, write its documentation, and prepare this manuscript, through Anthropic's Claude models (Claude Code, Claude Opus and Claude Sonnet, current generations throughout the project). Development tasks are co-designed by the tech lead with Claude Code. Developers co-implement with Claude Code, including the tutorials, user guide and validation notebooks. Each pull request is co-reviewed: Claude's code-review first, then a tech lead's review. For the manuscript, Claude was used to brainstorm, format, and audit the draft against the journal's guidelines. Every AI-assisted output, in the software and in the manuscript, was read and validated by a human author before being kept, and the authors take full responsibility for all design decisions and for the result.
 
 # Acknowledgements
 
