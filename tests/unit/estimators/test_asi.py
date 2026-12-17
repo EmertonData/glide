@@ -5,8 +5,8 @@ import pytest
 from numpy.typing import NDArray
 
 from glide.confidence_intervals import CLTConfidenceInterval
-from glide.engines.asi import ASIMeanEngine
-from glide.engines.ipw_classical import IPWClassicalMeanEngine
+from glide.engines.asi import _ASIMeanEngine
+from glide.engines.ipw_classical import _IPWClassicalMeanEngine
 from glide.estimators import ASIMeanEstimator
 from glide.mean_inference_results import PredictionPoweredMeanInferenceResult
 
@@ -30,8 +30,8 @@ def estimator() -> ASIMeanEstimator:
 
 
 def test_init_sets_engines(estimator):
-    assert isinstance(estimator._engine, ASIMeanEngine)
-    assert isinstance(estimator._classical_engine, IPWClassicalMeanEngine)
+    assert isinstance(estimator._engine, _ASIMeanEngine)
+    assert isinstance(estimator._classical_engine, _IPWClassicalMeanEngine)
 
 
 # --- estimate ---

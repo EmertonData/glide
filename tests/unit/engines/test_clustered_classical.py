@@ -4,8 +4,8 @@ import numpy as np
 import pytest
 
 import glide.engines.clustered_classical as clustered_classical_engine_module
-from glide.engines.classical import ClassicalMeanEngine
-from glide.engines.clustered_classical import ClusteredClassicalMeanEngine
+from glide.engines.classical import _ClassicalMeanEngine
+from glide.engines.clustered_classical import _ClusteredClassicalMeanEngine
 
 
 @pytest.fixture
@@ -20,7 +20,7 @@ def clusters():
 
 @pytest.fixture
 def engine():
-    return ClusteredClassicalMeanEngine()
+    return _ClusteredClassicalMeanEngine()
 
 
 @pytest.fixture
@@ -32,7 +32,7 @@ def dataset(engine, y, clusters):
 
 
 def test_init_sets_classical_engine(engine):
-    assert isinstance(engine._classical_engine, ClassicalMeanEngine)
+    assert isinstance(engine._classical_engine, _ClassicalMeanEngine)
 
 
 # --- _preprocess ---

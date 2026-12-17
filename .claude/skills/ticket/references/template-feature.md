@@ -13,7 +13,7 @@
 
 ## Prerequisites
 
-[Omit this section entirely if there are none. Otherwise, one bullet per concrete feature — a class, function, or behaviour — that must already exist in the codebase for this ticket's own work to make sense. Describe each in natural language, the way it reads once implemented, not by naming another ticket. E.g.: "`ClusteredPPIMeanEngine` should be implemented in `glide/engines/clustered_ppi.py`, composing `PPIMeanEngine`." The rest of the ticket then takes each prerequisite for granted, pointing back with "(see Prerequisites)" instead of re-explaining it.]
+[Omit this section entirely if there are none. Otherwise, one bullet per concrete feature — a class, function, or behaviour — that must already exist in the codebase for this ticket's own work to make sense. Describe each in natural language, the way it reads once implemented, not by naming another ticket. E.g.: "`_ClusteredPPIMeanEngine` should be implemented in `glide/engines/clustered_ppi.py`, composing `_PPIMeanEngine`." The rest of the ticket then takes each prerequisite for granted, pointing back with "(see Prerequisites)" instead of re-explaining it.]
 
 ## Design choices
 

@@ -5,7 +5,7 @@ from numpy.typing import NDArray
 
 from glide.confidence_intervals import CLTConfidenceInterval
 from glide.core.validation import _validate_non_constant
-from glide.engines.clustered_ppi import ClusteredPPIMeanEngine
+from glide.engines.clustered_ppi import _ClusteredPPIMeanEngine
 from glide.estimators.clustered_classical import ClusteredClassicalMeanEstimator
 from glide.mean_inference_results import PredictionPoweredMeanInferenceResult
 
@@ -44,7 +44,7 @@ class ClusteredPPIMeanEstimator:
     """
 
     def __init__(self) -> None:
-        self._engine = ClusteredPPIMeanEngine()
+        self._engine = _ClusteredPPIMeanEngine()
 
     def estimate(
         self,

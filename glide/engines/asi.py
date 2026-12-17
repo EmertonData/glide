@@ -14,7 +14,7 @@ from glide.core.validation import (
 ASIDataset = tuple[NDArray, NDArray, NDArray]
 
 
-class ASIMeanEngine:
+class _ASIMeanEngine:
     def _preprocess(self, y_true: NDArray, y_proxy: NDArray, sampling_probability: NDArray) -> ASIDataset:
         _validate_equal_lengths(
             y_true, y_proxy, sampling_probability, names=["y_true", "y_proxy", "sampling_probability"]

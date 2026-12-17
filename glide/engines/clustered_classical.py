@@ -2,13 +2,13 @@ import numpy as np
 from numpy.typing import NDArray
 
 from glide.core.validation import _validate_bounds, _validate_equal_lengths, _validate_has_no_nan
-from glide.engines.classical import ClassicalMeanEngine
+from glide.engines.classical import _ClassicalMeanEngine
 from glide.engines.clustered_core import _compute_cluster_means
 
 
-class ClusteredClassicalMeanEngine:
+class _ClusteredClassicalMeanEngine:
     def __init__(self) -> None:
-        self._classical_engine = ClassicalMeanEngine()
+        self._classical_engine = _ClassicalMeanEngine()
 
     def _preprocess(self, y: NDArray, clusters: NDArray) -> NDArray:
         _validate_equal_lengths(y, clusters, names=["y", "clusters"])

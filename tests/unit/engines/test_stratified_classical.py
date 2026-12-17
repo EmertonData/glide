@@ -4,8 +4,8 @@ import numpy as np
 import pytest
 
 import glide.engines.stratified_classical as stratified_classical_engine_module
-from glide.engines.classical import ClassicalMeanEngine
-from glide.engines.stratified_classical import StratifiedClassicalMeanEngine
+from glide.engines.classical import _ClassicalMeanEngine
+from glide.engines.stratified_classical import _StratifiedClassicalMeanEngine
 
 
 @pytest.fixture
@@ -20,7 +20,7 @@ def groups():
 
 @pytest.fixture
 def engine():
-    return StratifiedClassicalMeanEngine()
+    return _StratifiedClassicalMeanEngine()
 
 
 @pytest.fixture
@@ -32,7 +32,7 @@ def dataset(engine, y, groups):
 
 
 def test_init_sets_classical_engine(engine):
-    assert isinstance(engine._classical_engine, ClassicalMeanEngine)
+    assert isinstance(engine._classical_engine, _ClassicalMeanEngine)
 
 
 # --- _preprocess ---

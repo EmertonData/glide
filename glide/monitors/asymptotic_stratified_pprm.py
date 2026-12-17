@@ -2,12 +2,12 @@ import numpy as np
 from numpy.typing import NDArray
 
 from glide.confidence_sequences import AsymptoticConfidenceSequence
-from glide.engines.stratified_ppi import StratifiedPPIDataset, StratifiedPPIMeanEngine, StratifiedTuningParameter
+from glide.engines.stratified_ppi import StratifiedPPIDataset, StratifiedTuningParameter, _StratifiedPPIMeanEngine
 from glide.mean_monitoring_results import PredictionPoweredMeanMonitoringResult
-from glide.monitors.base import AsymptoticRM
+from glide.monitors.base import _AsymptoticRM
 
 
-class AsymptoticStratifiedPPRM(AsymptoticRM[StratifiedPPIDataset, StratifiedTuningParameter]):
+class AsymptoticStratifiedPPRM(_AsymptoticRM[StratifiedPPIDataset, StratifiedTuningParameter]):
     """Anytime-valid drift monitor combining human and proxy labels over a stratified stream.
 
     Computes a per-batch Stratified PPI estimate together with its standard error.
@@ -64,7 +64,7 @@ class AsymptoticStratifiedPPRM(AsymptoticRM[StratifiedPPIDataset, StratifiedTuni
     2
     """
 
-    _engine = StratifiedPPIMeanEngine()
+    _engine = _StratifiedPPIMeanEngine()
 
     def detect(
         self,

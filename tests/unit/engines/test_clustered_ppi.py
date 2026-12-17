@@ -4,8 +4,8 @@ import numpy as np
 import pytest
 
 import glide.engines.clustered_ppi as clustered_ppi_engine_module
-from glide.engines.clustered_ppi import ClusteredPPIMeanEngine
-from glide.engines.ppi import PPIMeanEngine
+from glide.engines.clustered_ppi import _ClusteredPPIMeanEngine
+from glide.engines.ppi import _PPIMeanEngine
 
 
 @pytest.fixture
@@ -25,7 +25,7 @@ def clusters():
 
 @pytest.fixture
 def engine():
-    return ClusteredPPIMeanEngine()
+    return _ClusteredPPIMeanEngine()
 
 
 @pytest.fixture
@@ -37,7 +37,7 @@ def dataset(engine, y_true, y_proxy, clusters):
 
 
 def test_init_sets_ppi_engine(engine):
-    assert isinstance(engine._ppi_engine, PPIMeanEngine)
+    assert isinstance(engine._ppi_engine, _PPIMeanEngine)
 
 
 # --- _preprocess ---

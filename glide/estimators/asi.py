@@ -4,8 +4,8 @@ import numpy as np
 from numpy.typing import NDArray
 
 from glide.confidence_intervals import CLTConfidenceInterval
-from glide.engines.asi import ASIMeanEngine
-from glide.engines.ipw_classical import IPWClassicalMeanEngine
+from glide.engines.asi import _ASIMeanEngine
+from glide.engines.ipw_classical import _IPWClassicalMeanEngine
 from glide.mean_inference_results import PredictionPoweredMeanInferenceResult
 
 
@@ -50,8 +50,8 @@ class ASIMeanEstimator:
     """
 
     def __init__(self) -> None:
-        self._engine = ASIMeanEngine()
-        self._classical_engine = IPWClassicalMeanEngine()
+        self._engine = _ASIMeanEngine()
+        self._classical_engine = _IPWClassicalMeanEngine()
 
     def estimate(
         self,

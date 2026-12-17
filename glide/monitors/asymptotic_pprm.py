@@ -2,12 +2,12 @@ import numpy as np
 from numpy.typing import NDArray
 
 from glide.confidence_sequences import AsymptoticConfidenceSequence
-from glide.engines.ppi import PPIDataset, PPIMeanEngine
+from glide.engines.ppi import PPIDataset, _PPIMeanEngine
 from glide.mean_monitoring_results import PredictionPoweredMeanMonitoringResult
-from glide.monitors.base import AsymptoticRM
+from glide.monitors.base import _AsymptoticRM
 
 
-class AsymptoticPPRM(AsymptoticRM[PPIDataset, float]):
+class AsymptoticPPRM(_AsymptoticRM[PPIDataset, float]):
     """Anytime-valid drift monitor leveraging the variance of each batch estimate.
 
     It computes a per-batch Prediction-Powered Inference (PPI) estimate: a small set
@@ -54,7 +54,7 @@ class AsymptoticPPRM(AsymptoticRM[PPIDataset, float]):
     2
     """
 
-    _engine = PPIMeanEngine()
+    _engine = _PPIMeanEngine()
 
     def detect(
         self,

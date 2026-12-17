@@ -7,7 +7,7 @@ from glide.engines.ppi_core import _compute_mean_estimate, _compute_std_estimate
 PPIDataset = tuple[NDArray, NDArray, NDArray]
 
 
-class PPIMeanEngine:
+class _PPIMeanEngine:
     def _preprocess(self, y_true: NDArray, y_proxy: NDArray) -> PPIDataset:
         _validate_equal_lengths(y_true, y_proxy, names=["y_true", "y_proxy"])
         _validate_has_no_nan(y_proxy, "y_proxy")

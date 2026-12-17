@@ -6,7 +6,7 @@ from glide.engines.base import MeanEstimationEngine
 from glide.monitors.core import _postprocess, _preprocess
 
 
-class AsymptoticRM[DatasetT, TuningParameterT]:
+class _AsymptoticRM[DatasetT, TuningParameterT]:
     _engine: MeanEstimationEngine[DatasetT, TuningParameterT]
 
     def _preprocess_subset(self, fields: dict[str, NDArray], mask: NDArray) -> DatasetT:

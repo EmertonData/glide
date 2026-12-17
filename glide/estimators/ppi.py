@@ -4,8 +4,8 @@ from numpy.typing import NDArray
 
 from glide.confidence_intervals import CLTConfidenceInterval
 from glide.core.validation import _validate_non_constant
-from glide.engines.classical import ClassicalMeanEngine
-from glide.engines.ppi import PPIMeanEngine
+from glide.engines.classical import _ClassicalMeanEngine
+from glide.engines.ppi import _PPIMeanEngine
 from glide.mean_inference_results import PredictionPoweredMeanInferenceResult
 
 
@@ -45,8 +45,8 @@ class PPIMeanEstimator:
     """
 
     def __init__(self) -> None:
-        self._engine = PPIMeanEngine()
-        self._classical_engine = ClassicalMeanEngine()
+        self._engine = _PPIMeanEngine()
+        self._classical_engine = _ClassicalMeanEngine()
 
     def estimate(
         self,

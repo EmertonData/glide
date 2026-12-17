@@ -7,7 +7,7 @@ from glide.engines.multi_ppi_core import _compute_mean_estimate, _compute_std_es
 MultiPPIDataset = tuple[NDArray, NDArray, NDArray]
 
 
-class MultiPPIMeanEngine:
+class _MultiPPIMeanEngine:
     def _preprocess(self, y_true: NDArray, y_proxies: NDArray) -> MultiPPIDataset:
         _validate_is_2d(y_proxies, "y_proxies")
         _validate_equal_lengths(y_true, y_proxies, names=["y_true", "y_proxies"])

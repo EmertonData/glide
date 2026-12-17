@@ -5,7 +5,7 @@ from numpy.typing import NDArray
 
 from glide.confidence_intervals import CLTConfidenceInterval
 from glide.core.validation import _validate_non_constant
-from glide.engines.stratified_ppi import StratifiedPPIMeanEngine
+from glide.engines.stratified_ppi import _StratifiedPPIMeanEngine
 from glide.estimators.stratified_classical import StratifiedClassicalMeanEstimator
 from glide.mean_inference_results import PredictionPoweredMeanInferenceResult
 
@@ -54,7 +54,7 @@ class StratifiedPPIMeanEstimator:
     """
 
     def __init__(self) -> None:
-        self._engine = StratifiedPPIMeanEngine()
+        self._engine = _StratifiedPPIMeanEngine()
 
     def estimate(
         self,

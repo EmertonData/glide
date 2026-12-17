@@ -10,7 +10,7 @@ from glide.engines.stratified_core import _preprocess
 StratifiedTuningParameter = dict[Hashable, float]
 
 
-class StratifiedPPIMeanEngine:
+class _StratifiedPPIMeanEngine:
     def _preprocess(self, y_true: NDArray, y_proxy: NDArray, groups: NDArray) -> StratifiedPPIDataset:
         return _preprocess(y_true, y_proxy, groups)
 

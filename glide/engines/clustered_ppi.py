@@ -2,12 +2,12 @@ from numpy.typing import NDArray
 
 from glide.engines.clustered_core import ClusteredDataset as ClusteredPPIDataset
 from glide.engines.clustered_core import _preprocess
-from glide.engines.ppi import PPIMeanEngine
+from glide.engines.ppi import _PPIMeanEngine
 
 
-class ClusteredPPIMeanEngine:
+class _ClusteredPPIMeanEngine:
     def __init__(self) -> None:
-        self._ppi_engine = PPIMeanEngine()
+        self._ppi_engine = _PPIMeanEngine()
 
     def _preprocess(self, y_true: NDArray, y_proxy: NDArray, clusters: NDArray) -> ClusteredPPIDataset:
         return _preprocess(y_true, y_proxy, clusters)

@@ -2,12 +2,12 @@ import numpy as np
 from numpy.typing import NDArray
 
 from glide.confidence_sequences import AsymptoticConfidenceSequence
-from glide.engines.multi_ppi import MultiPPIDataset, MultiPPIMeanEngine
+from glide.engines.multi_ppi import MultiPPIDataset, _MultiPPIMeanEngine
 from glide.mean_monitoring_results import PredictionPoweredMeanMonitoringResult
-from glide.monitors.base import AsymptoticRM
+from glide.monitors.base import _AsymptoticRM
 
 
-class AsymptoticMultiPPRM(AsymptoticRM[MultiPPIDataset, NDArray]):
+class AsymptoticMultiPPRM(_AsymptoticRM[MultiPPIDataset, NDArray]):
     """Anytime-valid drift monitor combining human labels with multiple proxy predictors.
 
     Computes a per-batch Multi-PPI estimate (a small set of true labels and several
@@ -55,7 +55,7 @@ class AsymptoticMultiPPRM(AsymptoticRM[MultiPPIDataset, NDArray]):
     2
     """
 
-    _engine = MultiPPIMeanEngine()
+    _engine = _MultiPPIMeanEngine()
 
     def detect(
         self,

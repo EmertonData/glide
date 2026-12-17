@@ -2,12 +2,12 @@ import numpy as np
 from numpy.typing import NDArray
 
 from glide.confidence_sequences import AsymptoticConfidenceSequence
-from glide.engines.asi import ASIDataset, ASIMeanEngine
+from glide.engines.asi import ASIDataset, _ASIMeanEngine
 from glide.mean_monitoring_results import PredictionPoweredMeanMonitoringResult
-from glide.monitors.base import AsymptoticRM
+from glide.monitors.base import _AsymptoticRM
 
 
-class AsymptoticActivePPRM(AsymptoticRM[ASIDataset, float]):
+class AsymptoticActivePPRM(_AsymptoticRM[ASIDataset, float]):
     """Anytime-valid drift monitor combining human and proxy labels under active sampling.
 
     Computes a per-batch Active Statistical Inference estimate together with its standard
@@ -64,7 +64,7 @@ class AsymptoticActivePPRM(AsymptoticRM[ASIDataset, float]):
     2
     """
 
-    _engine = ASIMeanEngine()
+    _engine = _ASIMeanEngine()
 
     def detect(
         self,

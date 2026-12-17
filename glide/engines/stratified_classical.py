@@ -4,14 +4,14 @@ import numpy as np
 from numpy.typing import NDArray
 
 from glide.core.validation import _validate_equal_lengths, _validate_has_no_nan, _validate_min_samples
-from glide.engines.classical import ClassicalMeanEngine
+from glide.engines.classical import _ClassicalMeanEngine
 
 StratifiedClassicalDataset = dict[Hashable, tuple[NDArray, float]]
 
 
-class StratifiedClassicalMeanEngine:
+class _StratifiedClassicalMeanEngine:
     def __init__(self) -> None:
-        self._classical_engine = ClassicalMeanEngine()
+        self._classical_engine = _ClassicalMeanEngine()
 
     def _preprocess(
         self, y: NDArray, groups: NDArray, stratum_weights: NDArray | None = None

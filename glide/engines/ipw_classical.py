@@ -12,7 +12,7 @@ from glide.core.validation import (
 IPWClassicalDataset = tuple[NDArray, NDArray]
 
 
-class IPWClassicalMeanEngine:
+class _IPWClassicalMeanEngine:
     def _preprocess(self, y: NDArray, sampling_probability: NDArray) -> IPWClassicalDataset:
         _validate_equal_lengths(y, sampling_probability, names=["y", "sampling_probability"])
         _validate_probabilities(sampling_probability)

@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 import glide.engines.asi as asi_engine_module
-from glide.engines.asi import ASIMeanEngine
+from glide.engines.asi import _ASIMeanEngine
 
 
 @pytest.fixture
@@ -24,7 +24,7 @@ def sampling_probability():
 
 @pytest.fixture
 def engine():
-    return ASIMeanEngine()
+    return _ASIMeanEngine()
 
 
 @pytest.fixture

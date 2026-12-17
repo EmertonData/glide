@@ -2,7 +2,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from glide.confidence_intervals import CLTConfidenceInterval
-from glide.engines.stratified_classical import StratifiedClassicalMeanEngine
+from glide.engines.stratified_classical import _StratifiedClassicalMeanEngine
 from glide.mean_inference_results import ClassicalMeanInferenceResult
 
 
@@ -31,7 +31,7 @@ class StratifiedClassicalMeanEstimator:
     """
 
     def __init__(self) -> None:
-        self._engine = StratifiedClassicalMeanEngine()
+        self._engine = _StratifiedClassicalMeanEngine()
 
     def estimate(
         self,

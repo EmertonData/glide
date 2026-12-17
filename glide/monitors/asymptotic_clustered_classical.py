@@ -3,12 +3,12 @@ from numpy.typing import NDArray
 
 from glide.confidence_sequences import AsymptoticConfidenceSequence
 from glide.core.validation import _validate_clusters_unique_across_batches
-from glide.engines.clustered_classical import ClusteredClassicalMeanEngine
+from glide.engines.clustered_classical import _ClusteredClassicalMeanEngine
 from glide.mean_monitoring_results import ClassicalMeanMonitoringResult
-from glide.monitors.base import AsymptoticRM
+from glide.monitors.base import _AsymptoticRM
 
 
-class AsymptoticClusteredClassicalRM(AsymptoticRM[NDArray, None]):
+class AsymptoticClusteredClassicalRM(_AsymptoticRM[NDArray, None]):
     """Anytime-valid label-only drift monitor over clustered data.
 
     Computes a per-batch estimate by reducing each batch's labeled observations
@@ -42,7 +42,7 @@ class AsymptoticClusteredClassicalRM(AsymptoticRM[NDArray, None]):
     2
     """
 
-    _engine = ClusteredClassicalMeanEngine()
+    _engine = _ClusteredClassicalMeanEngine()
 
     def detect(
         self,
