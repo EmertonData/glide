@@ -6,9 +6,6 @@ FUNCTIONAL_DIRS = tests/functional
 venv:
 	uv sync --all-groups
 
-venv-doc:
-	uv sync --group doc
-
 pre-commit:
 	uv run prek run --all-files
 

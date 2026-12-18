@@ -46,3 +46,36 @@ jobs:
         uses: codecov/codecov-action@v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+
+  compatibility:
+    name: Compatibility (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: lowest supported versions
+            python-version: "3.13"
+            resolution: lowest-direct
+          - name: highest supported versions
+            python-version: "3.15"
+            resolution: highest
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
+      UV_RESOLUTION: ${{ matrix.resolution }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Unit tests
+        run: make unit-tests
+
+      - name: Functional tests
+        run: make functional-tests
